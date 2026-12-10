@@ -1,0 +1,6 @@
+# Own namespace for Headlamp (was kube-system in the manual install).
+# Declared here so root creates it before the ingress and viewer objects.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: headlamp

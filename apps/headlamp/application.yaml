@@ -1,0 +1,28 @@
+# Argo CD Application for Headlamp, the in-cluster Kubernetes web UI.
+# Chart pinned. The chart's default ClusterRoleBinding gives Headlamp's own
+# service account cluster-admin; it is turned off. Users log in with their
+# own token (see viewer.yaml), so Headlamp can only do what that token allows.
+# Manual sync per the chosen workflow.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: headlamp
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://kubernetes-sigs.github.io/headlamp/
+    chart: headlamp
+    targetRevision: 0.46.0
+    helm:
+      valuesObject:
+        clusterRoleBinding:
+          create: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: headlamp
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

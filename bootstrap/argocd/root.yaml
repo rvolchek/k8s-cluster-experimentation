@@ -1,0 +1,27 @@
+# App-of-apps ROOT for the k3s cluster on minty-5070. Applied by hand during bootstrap.
+# It watches apps/ in this repo and applies every manifest found there:
+# Argo Applications (one per component) plus any plain manifests beside them.
+# Adding a component = commit apps/<name>/ and sync this root.
+#
+# Sync is MANUAL (no syncPolicy.automated) so diffs are reviewed first.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/rvolchek/k8s-cluster-experimentation
+    targetRevision: main
+    path: apps
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
