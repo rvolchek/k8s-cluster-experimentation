@@ -13,7 +13,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 :root {
   --paper: #f8f8f8; --panel: #ffffff; --ink: #3b3b3b; --muted: #5f6b76;
-  --rule: #e5e5e5; --accent: #3a78b1; --link: #005fb8; --lavender: #7a68c4;
+  --rule: rgba(59,59,59,0.12); --accent: #3a78b1; --link: #005fb8; --lavender: #7a68c4;
   --warn-bg: #ffd84d; --warn-fg: #3a2a00;
   --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif; --font-tech: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
 }
@@ -26,7 +26,7 @@ h2 + .fig-cap { margin-top: 0; }
 .sub { margin: 0; color: var(--muted); }
 section { margin-top: 48px; }
 .sub + section { margin-top: 24px; }
-code { font-family: var(--font-tech); font-size: 0.86em; background: rgba(59,59,59,0.06); border: 1px solid var(--rule); padding: 0 4px; border-radius: 4px; }
+code { font-family: var(--font-tech); font-size: 0.86em; background: rgba(59,59,59,0.04); border: 1px solid var(--rule); padding: 0 4px; border-radius: 4px; }
 ol, ul { padding-left: 1.4em; margin: 0; }
 li { margin-bottom: 6px; }
 a { color: var(--link); }
@@ -80,7 +80,7 @@ cluster at home:</p>
 </defs>
 <rect width="100%" height="100%" fill="#f8f8f8"/>
 <!-- Zones -->
-<rect x="16" y="256" width="528" height="360" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.22)" stroke-width="0.8"/>
+<rect x="16" y="256" width="528" height="360" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.25)" stroke-width="0.8"/>
 <rect x="420" y="260" width="112" height="20" rx="2" fill="#f8f8f8"/>
 <text x="476" y="277" fill="#616161" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">K3s Cluster</text>
 <!-- Arrows (behind nodes) -->
@@ -90,7 +90,7 @@ cluster at home:</p>
 <path d="M 320,472 V 520" fill="none" stroke="#005fb8" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow-link)"/>
 <path d="M 120,184 H 96 Q 88,184 88,192 V 432 Q 88,440 96,440 H 120" fill="none" stroke="#5f6b76" stroke-width="1.2" marker-end="url(#architecture-overview-arrow)"/>
 <path d="M 544,72 H 728" fill="none" stroke="#5f6b76" stroke-width="1.2" marker-end="url(#architecture-overview-arrow)"/>
-<path d="M 520,328 H 824 Q 832,328 832,320 V 104" fill="none" stroke="#5f6b76" stroke-width="1" stroke-dasharray="5,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow)"/>
+<path d="M 520,328 H 824 Q 832,328 832,320 V 104" fill="none" stroke="#5f6b76" stroke-width="1.2" stroke-dasharray="5,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow)"/>
 <!-- Arrow labels -->
 <rect x="592" y="46" width="88" height="19" rx="2" fill="#f8f8f8"/>
 <text x="636" y="62" fill="#5f6b76" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Mono', ui-monospace, monospace">git push</tspan></text>
@@ -102,7 +102,7 @@ cluster at home:</p>
 <text x="40" y="244" fill="#5f6b76" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Mono', ui-monospace, monospace">kubectl</tspan></text>
 <!-- Nodes -->
 <rect x="120" y="40" width="424" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="120" y="40" width="424" height="64" rx="6" fill="rgba(95,107,118,0.10)" stroke="#616161" stroke-width="1"/>
+<rect x="120" y="40" width="424" height="64" rx="6" fill="rgba(95,107,118,0.08)" stroke="#616161" stroke-width="1"/>
 <text x="332" y="69" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
 <text x="332" y="88" fill="#5f6b76" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow · Argo · K9s</text>
 <rect x="120" y="152" width="400" height="64" rx="6" fill="#f8f8f8"/>
@@ -116,10 +116,10 @@ cluster at home:</p>
 <rect x="120" y="408" width="400" height="64" rx="6" fill="rgba(58,120,177,0.08)" stroke="#3a78b1" stroke-width="1"/>
 <text x="320" y="446" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">K8s</text>
 <rect x="120" y="520" width="400" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="120" y="520" width="400" height="64" rx="6" fill="rgba(59,59,59,0.05)" stroke="#5f6b76" stroke-width="1"/>
+<rect x="120" y="520" width="400" height="64" rx="6" fill="rgba(59,59,59,0.04)" stroke="#5f6b76" stroke-width="1"/>
 <text x="320" y="558" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow Pipeline · vLLM Model · RayJob</text>
 <rect x="728" y="40" width="208" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="728" y="40" width="208" height="64" rx="6" fill="rgba(59,59,59,0.03)" stroke="rgba(59,59,59,0.30)" stroke-width="1"/>
+<rect x="728" y="40" width="208" height="64" rx="6" fill="rgba(59,59,59,0.04)" stroke="rgba(59,59,59,0.25)" stroke-width="1"/>
 <text x="832" y="69" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">GitOps Repo</text>
 <text x="832" y="88" fill="#5f6b76" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Bootstrap · Apps</text>
 <!-- Legend -->
@@ -137,16 +137,16 @@ cluster at home:</p>
 </defs>
 <rect width="100%" height="100%" fill="#f8f8f8"/>
 <!-- Zones -->
-<rect x="16" y="8" width="936" height="680" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.22)" stroke-width="0.8"/>
+<rect x="16" y="8" width="936" height="680" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.25)" stroke-width="0.8"/>
 <rect x="828" y="12" width="112" height="20" rx="2" fill="#f8f8f8"/>
 <text x="884" y="29" fill="#616161" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">K3s Cluster</text>
-<rect x="168" y="40" width="652" height="116" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.22)" stroke-width="0.8"/>
+<rect x="168" y="40" width="652" height="116" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.25)" stroke-width="0.8"/>
 <rect x="180" y="44" width="168" height="20" rx="2" fill="#f8f8f8"/>
 <text x="264" y="61" fill="#616161" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">Tailscale Ingress</text>
-<rect x="168" y="196" width="652" height="200" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.22)" stroke-width="0.8"/>
+<rect x="168" y="196" width="652" height="200" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.25)" stroke-width="0.8"/>
 <rect x="180" y="200" width="48" height="20" rx="2" fill="#f8f8f8"/>
 <text x="204" y="217" fill="#616161" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">Apps</text>
-<rect x="168" y="532" width="652" height="140" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.22)" stroke-width="0.8" stroke-dasharray="5,4"/>
+<rect x="168" y="532" width="652" height="140" rx="8" fill="rgba(59,59,59,0.02)" stroke="rgba(59,59,59,0.25)" stroke-width="0.8" stroke-dasharray="5,4"/>
 <rect x="180" y="536" width="300" height="20" rx="2" fill="#f8f8f8"/>
 <text x="330" y="553" fill="#616161" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">Linux desktop node (RTX 5070 Ti)</text>
 <!-- Arrows (behind nodes) -->
@@ -170,16 +170,16 @@ cluster at home:</p>
 <text x="84" y="105" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
 <text x="84" y="123" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Operator</text>
 <rect x="184" y="76" width="196" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="184" y="76" width="196" height="64" rx="6" fill="rgba(59,59,59,0.03)" stroke="rgba(59,59,59,0.30)" stroke-width="1"/>
+<rect x="184" y="76" width="196" height="64" rx="6" fill="rgba(59,59,59,0.04)" stroke="rgba(59,59,59,0.25)" stroke-width="1"/>
 <text x="282" y="114" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Proxy</text>
 <rect x="396" y="76" width="196" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="396" y="76" width="196" height="64" rx="6" fill="rgba(59,59,59,0.03)" stroke="rgba(59,59,59,0.30)" stroke-width="1"/>
+<rect x="396" y="76" width="196" height="64" rx="6" fill="rgba(59,59,59,0.04)" stroke="rgba(59,59,59,0.25)" stroke-width="1"/>
 <text x="494" y="114" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Proxy</text>
 <rect x="608" y="76" width="92" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="608" y="76" width="92" height="64" rx="6" fill="rgba(59,59,59,0.03)" stroke="rgba(59,59,59,0.30)" stroke-width="1"/>
+<rect x="608" y="76" width="92" height="64" rx="6" fill="rgba(59,59,59,0.04)" stroke="rgba(59,59,59,0.25)" stroke-width="1"/>
 <text x="654" y="114" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Proxy</text>
 <rect x="712" y="76" width="92" height="64" rx="6" fill="#f8f8f8"/>
-<rect x="712" y="76" width="92" height="64" rx="6" fill="rgba(59,59,59,0.03)" stroke="rgba(59,59,59,0.30)" stroke-width="1"/>
+<rect x="712" y="76" width="92" height="64" rx="6" fill="rgba(59,59,59,0.04)" stroke="rgba(59,59,59,0.25)" stroke-width="1"/>
 <text x="758" y="114" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Proxy</text>
 <rect x="184" y="232" width="196" height="64" rx="6" fill="#f8f8f8"/>
 <rect x="184" y="232" width="196" height="64" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
@@ -207,19 +207,19 @@ cluster at home:</p>
 <rect x="168" y="436" width="652" height="56" rx="6" fill="rgba(58,120,177,0.08)" stroke="#3a78b1" stroke-width="1"/>
 <text x="494" y="470" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
 <rect x="184" y="568" width="196" height="88" rx="6" fill="#f8f8f8"/>
-<rect x="184" y="568" width="196" height="88" rx="6" fill="rgba(59,59,59,0.05)" stroke="#5f6b76" stroke-width="1"/>
+<rect x="184" y="568" width="196" height="88" rx="6" fill="rgba(59,59,59,0.04)" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 263,580 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 270,587 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 277,594 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <text x="282" y="642" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow Pipeline</text>
 <rect x="396" y="568" width="196" height="88" rx="6" fill="#f8f8f8"/>
-<rect x="396" y="568" width="196" height="88" rx="6" fill="rgba(59,59,59,0.05)" stroke="#5f6b76" stroke-width="1"/>
+<rect x="396" y="568" width="196" height="88" rx="6" fill="rgba(59,59,59,0.04)" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 475,580 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 482,587 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 489,594 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <text x="494" y="642" fill="#3b3b3b" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RayJob</text>
 <rect x="608" y="568" width="196" height="88" rx="6" fill="#f8f8f8"/>
-<rect x="608" y="568" width="196" height="88" rx="6" fill="rgba(59,59,59,0.05)" stroke="#5f6b76" stroke-width="1"/>
+<rect x="608" y="568" width="196" height="88" rx="6" fill="rgba(59,59,59,0.04)" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 687,580 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 694,587 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
 <path d="M 701,594 h 24 v 24 h -24 Z" fill="#ffffff" stroke="#5f6b76" stroke-width="1"/>
