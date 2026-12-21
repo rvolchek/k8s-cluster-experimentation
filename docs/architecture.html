@@ -236,8 +236,9 @@ cluster at home:</p>
     </table>
   </section> -->
 
-  <section>
-    <h2>Workflow 1: Install a new app</h2>
+  <details class="collapsible">
+    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">[UNVERIFIED SLOP]</span>Workflow 1: Install a new app</h2></summary>
+    <div class="body">
     <ol>
       <li>Pick the Helm chart and pin its version. Read its default values for RBAC (the Headlamp chart ships a ClusterRoleBinding that the repo overrides).</li>
       <li>On the MacBook, add <code>apps/&lt;name&gt;/application.yaml</code>, plus <code>namespace.yaml</code> and, for a web UI, <code>ingress.yaml</code>, following <code>apps/headlamp/</code>.</li>
@@ -248,7 +249,8 @@ cluster at home:</p>
       <li>For a web UI: check that a new device appears in the Tailscale admin console, then open <code>https://&lt;name&gt;.&lt;tailnet&gt;.ts.net</code> on the MacBook.</li>
       <li>End test: the UI loads over the tailnet. Optionally, rebuild the cluster from the repo and confirm the app comes back.</li>
     </ol>
-  </section>
+    </div>
+  </details>
 
   <details class="collapsible">
     <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">[UNVERIFIED SLOP]</span>Workflow 2: Deploy a model</h2></summary>
