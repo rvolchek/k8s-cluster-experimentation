@@ -246,7 +246,7 @@ cluster at home:</p>
   </section> -->
 
   <details class="collapsible">
-    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">[UNVERIFIED SLOP]</span>Workflow 1: Install a new app</h2></summary>
+    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">UNVERIFIED SLOP</span>Workflow 1: Install a new app</h2></summary>
     <div class="body">
     <ol>
       <li>Pick the Helm chart and pin its version. Read its default values for RBAC (the Headlamp chart ships a ClusterRoleBinding that the repo overrides).</li>
@@ -262,7 +262,7 @@ cluster at home:</p>
   </details>
 
   <details class="collapsible">
-    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">[UNVERIFIED SLOP]</span>Workflow 2: Deploy a model</h2></summary>
+    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">UNVERIFIED SLOP</span>Workflow 2: Deploy a model</h2></summary>
     <div class="body">
       <ol>
         <li>Prerequisites, each installed with Workflow 1: cert-manager, KServe, and NVIDIA GPU support <em>(unverified)</em>. Check the GPU: <code>kubectl describe node minty-5070 | grep nvidia.com/gpu</code> shows a count <em>(unverified)</em>.</li>
@@ -277,7 +277,7 @@ cluster at home:</p>
   </details>
 
   <details class="collapsible">
-    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">[UNVERIFIED SLOP]</span>Workflow 3: Training</h2></summary>
+    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">UNVERIFIED SLOP</span>Workflow 3: Training</h2></summary>
     <div class="body">
       <p class="note">Track A: Kubeflow Pipeline, from the SDK.</p>
       <ol>
@@ -299,7 +299,7 @@ cluster at home:</p>
   </details>
 
   <details class="collapsible">
-    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">[UNVERIFIED SLOP]</span>Workflow 4: Serving</h2></summary>
+    <summary><span class="toggle" aria-hidden="true"></span><h2><span class="tag-warn">UNVERIFIED SLOP</span>Workflow 4: Serving</h2></summary>
     <div class="body">
       <ol>
         <li>Call the model from code with the OpenAI SDK's chat completions. Check: latency and output look sane.</li>
