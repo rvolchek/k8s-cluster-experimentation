@@ -168,7 +168,7 @@ cluster at home:</p>
           <li>It's also useful to cleanly compare solutions; in an enterprise setup, capabilities are often bundled in complex ways.</li>
         </ul>
       </li>
-      <li><b>The love of the game.</b> Couldn't this just be a jupyter notebook? Probably- but I had an old desktop PC lying around.
+      <li><b>The love of the game.</b> Couldn't this just be a Jupyter notebook? Probably- but I had an old desktop PC lying around.
         <ul>
           <li>It's helpful to expand my horizons, which pays dividends in user empathy, ideation, and 'build-vs-buy' decisions.</li>
           <li>It's an easy way to gain experience with Kubernetes and GitOps, to keep up with engineering partners.</li>
@@ -182,7 +182,7 @@ cluster at home:</p>
     <h2>Requirements</h2>
     <div data-edit="requirements">
 <ul>
-      <li>I want to access the cluster remotely, from a web browser on my macbook neo.</li>
+      <li>I want to access the cluster remotely, from a web browser on my MacBook Neo.</li>
       <li>I want to run small (distributed) training and serving workloads.</li>
       <li>I want to try new infrastructure quickly.</li>
       <li>I want to be able to easily destroy and rebuild the cluster, so I can use the machine for other things (GTA VI, soon...).</li>
@@ -610,8 +610,8 @@ cluster at home:</p>
     </ol>
     <h4>Cluster access and management</h4>
     <ol start="4">
-      <li><b>Why Tailscale?</b> I wanted remote access to my cluster from my macbook, and tailscale is as secure, simple, and free as it gets.</li>
-      <li><b>Why Headlamp?</b> Headlamp is a user friendly CNCF subproject that exposes a web UI to browse the cluster.
+      <li><b>Why Tailscale?</b> I wanted remote access to my cluster from my MacBook, and Tailscale is as secure, simple, and free as it gets.</li>
+      <li><b>Why Headlamp?</b> Headlamp is a CNCF kubernetes project that exposes a web UI to browse the cluster.
         <ul>
           <li>I wanted something that could live on the cluster, yet be accessed by browser. My Neo has no ram for apps!</li>
         </ul>
@@ -644,6 +644,8 @@ cluster at home:</p>
       <li>basic model registry (Kubeflow Model Registry?)</li>
       <li>Istio ingress</li>
       <li>Kubeflow Trainer v2</li>
+      <li>NVIDIA device plugin, so pods can request the GPU</li>
+      <li>vLLM metrics</li>
     </ol>
     </div>
   </section>
