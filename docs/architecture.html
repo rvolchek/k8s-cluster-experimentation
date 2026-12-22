@@ -28,7 +28,7 @@ h2.fig-head { margin-bottom: 11px; }   /* heading sits straight above the Overvi
 section { margin-top: 48px; }
 .sub + section { margin-top: 0; }
 #motivation { margin-top: 24px; }   /* space between the subtitle and the first section */
-#motivation + #requirements, #requirements + #design-decisions { margin-top: 32px; }   /* title, subtitle, heading, caption, figure: 16px visible gaps (line boxes add slack) */
+#motivation + #requirements, #requirements + #design-decisions, #design-decisions + #backlog { margin-top: 32px; }   /* title, subtitle, heading, caption, figure: 16px visible gaps (line boxes add slack) */
 code { font-family: var(--font-tech); font-size: 0.86em; background: rgba(59,59,59,0.04); border: 1px solid var(--rule); padding: 0 4px; border-radius: 4px; }
 ol, ul { padding-left: 1.4em; margin: 0; }
 li { margin-bottom: 6px; }
@@ -473,7 +473,7 @@ cluster at home:</p>
       <div class="wf-col">
       <h4>Step 1: Notebook Setup</h4>
       <ol class="wf">
-        <li>Create a namespace, storage access, and r/w permissions.</li>
+        <li>From the MacBook, create a namespace, storage access, and r/w permissions.</li>
         <li>From the MacBook, start a Kubeflow notebook on the cluster.</li>
       </ol>
       </div>
@@ -545,6 +545,16 @@ cluster at home:</p>
     </div>
   </section>
 
+  <section id="backlog" class="prose">
+    <h2>Infrastructure backlog</h2>
+    <div data-edit="backlog">
+    <ol>
+      <li>basic model registry (Kubeflow Model Registry?)</li>
+      <li>Istio ingress</li>
+      <li>Kubeflow Trainer v2</li>
+    </ol>
+    </div>
+  </section>
 </main>
 <script>
 /* Live editing for the Motivation, Requirements, Design Decisions and Example workflow text. Open the page with ?edit to edit.
