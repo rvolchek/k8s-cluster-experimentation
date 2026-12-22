@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K3s Cluster Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palette: Positron Light theme (posit-dev/positron, extensions/theme-defaults/themes/positron_light.json
+   and light_modern.json). Accent #3A78B1, ink #3B3B3B, surfaces #F8F8F8 / #FFFFFF, borders #E5E5E5,
+   link #005FB8. Muted and soft are derived to clear 4.5:1 on paper.
+   Layout: diagram-design skill, Architecture type. Fonts: Atkinson Hyperlegible Next; Mono for code only. */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --paper: #ffffff; --panel: #ffffff; --ink: #3b3b3b; --muted: #5f6b76;
+  --rule: rgba(59,59,59,0.12); --accent: #3a78b1; --link: #005fb8; --lavender: #7a68c4;
+  --warn-bg: #ffd84d; --warn-fg: #3a2a00;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif; --font-tech: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+main { max-width: 1096px; margin: 0 auto; padding: 48px 24px 80px; }
+h1 { font-size: clamp(1.6rem, 2.4vw + 0.8rem, 2.2rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 9px; }
+h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; }
+.fig-cap { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin: 32px 0 9px; }
+h2 + .fig-cap { margin-top: -7px; }
+h2.fig-head { margin-bottom: 11px; }   /* heading sits straight above the Overview figure */
+.sub { margin: 0; color: var(--muted); }
+section { margin-top: 48px; }
+.sub + section { margin-top: 0; }
+#motivation { margin-top: 24px; }   /* space between the subtitle and the first section */
+#motivation + #requirements, #requirements + #design-decisions, #design-decisions + #backlog { margin-top: 32px; }   /* title, subtitle, heading, caption, figure: 16px visible gaps (line boxes add slack) */
+code { font-family: var(--font-tech); font-size: 0.86em; background: rgba(59,59,59,0.04); border: 1px solid var(--rule); padding: 0 4px; border-radius: 4px; }
+ol, ul { padding-left: 1.4em; margin: 0; }
+li { margin-bottom: 6px; }
+a { color: var(--link); }
+.diagram-container { width: 100%; overflow-x: auto; }
+.diagram-container svg { width: 100%; display: block; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
+@media print { .diagram-container { overflow-x: visible; } .diagram-container svg { min-width: 0 !important; } }
+.note { margin: 12px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+/* Table: fits the viewport, no sideways scroll */
+table.cmp { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; font-size: 0.92rem; }
+table.cmp th, table.cmp td { padding: 8px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+table.cmp thead th { font-weight: 600; color: var(--muted); background: var(--paper); }
+table.cmp tbody tr:last-child th, table.cmp tbody tr:last-child td { border-bottom: none; }
+table.cmp col.c1 { width: 3em; }
+table.cmp col.c4 { width: 13em; }
+@media (max-width: 560px) { table.cmp { font-size: 0.84rem; } table.cmp th, table.cmp td { padding: 6px; } }
+
+/* Tags */
+.tag-warn { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 2px; background: var(--warn-bg); color: var(--warn-fg); font-family: var(--font-tech); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; vertical-align: middle; }
+
+/* Collapsible: native details, Show/Hide on the left, no JavaScript */
+details.collapsible { display: block; margin-top: 48px; }
+details.collapsible > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+details.collapsible > summary::-webkit-details-marker { display: none; }
+details.collapsible > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.collapsible > summary h2, details.collapsible > summary h3 { margin: 0; }
+details.fig-details { margin-top: 32px; }
+details.collapsible .toggle { font-size: 0.78rem; font-weight: 700; color: #ffffff; background: var(--lavender); padding: 4px 12px; border-radius: 4px; white-space: nowrap; min-width: 3.5em; text-align: center; }
+details.collapsible .toggle::after { content: "Show"; }
+details.collapsible[open] .toggle::after { content: "Hide"; }
+details.collapsible > .body { padding: 12px 4px 0; }
+/* Motivation and Design Decisions */
+.prose h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 8px; }
+.prose h3:first-child { margin-top: 0; }
+.prose h4 { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin: 16px 0 8px; }
+.prose ol { padding-left: 1.6em; }
+.prose li { margin-bottom: 8px; }
+.prose li b { font-weight: 600; }
+.prose ul { margin-top: 4px; }
+.prose ul li { margin-bottom: 4px; }
+
+/* Live editing: add ?edit to the URL. Edits save in this browser only. */
+body.editing [data-edit] { outline: 1px dashed var(--rule); outline-offset: 6px; border-radius: 2px; }
+body.editing [data-edit]:focus { outline: 1px solid var(--accent); }
+.edit-bar { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; font-size: 0.85rem; color: var(--muted); }
+.edit-bar button { font: inherit; font-weight: 700; color: #ffffff; background: var(--lavender); border: 0; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+@media print { .edit-bar { display: none; } }
+
+/* Example workflow */
+h3.wf-part { font-size: 1rem; font-weight: 600; margin: 24px 0 8px; }
+.wf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }   /* the three workflow steps side by side */
+.wf-col h4 { margin-top: 8px; }
+.wf-col ol.wf { padding-left: 1.4em; }
+.wf-col ol.wf > li { margin-bottom: 10px; }
+@media (max-width: 760px) { .wf-cols { grid-template-columns: 1fr; gap: 8px; } }
+ol.wf > li { margin-bottom: 16px; }
+ol.wf > li > b { font-weight: 600; }
+ol.wf pre { margin: 8px 0; padding: 12px; overflow-x: auto; background: rgba(59,59,59,0.04); border: 1px solid var(--rule); border-radius: 6px; font-family: var(--font-tech); font-size: 0.8rem; line-height: 1.5; }
+ol.wf pre code { font-size: inherit; background: none; border: 0; padding: 0; }
+ol.wf .done { margin: 6px 0 0; }
+ol.wf .done ul { margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .wl { display: none; } }
+@media print { .wl { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>K3s Cluster Design</h1>
+  <p class="sub">When the product manager says we have cluster at home:<br>
+cluster at home:</p>
+
+  <section id="motivation" class="prose">
+    <h2>Motivation</h2>
+    <div data-edit="motivation">
+<h3>I thought this would be a fun project for 2 reasons:</h3>
+    <ol>
+      <li><b>A little reference environment is useful.</b> This cluster is a very basic implementation of an AI infrastructure platform.
+        <ul>
+          <li>I can try something new pretty quickly, without having to handle enterprise complexity (access, risk requirements, etc).</li>
+          <li>It's also useful to cleanly compare solutions; in an enterprise setup, capabilities are often bundled in complex ways.</li>
+        </ul>
+      </li>
+      <li><b>The love of the game.</b> Couldn't this just be a jupyter notebook? Probably- but I had an old desktop PC lying around.
+        <ul>
+          <li>It's helpful to expand my horizons, which pays dividends in user empathy, ideation, and 'build-vs-buy' decisions.</li>
+          <li>It's an easy way to gain experience with Kubernetes and GitOps, to keep up with engineering partners.</li>
+        </ul>
+      </li>
+    </ol>
+    </div>
+  </section>
+
+  <section id="requirements" class="prose">
+    <h2>Requirements</h2>
+    <div data-edit="requirements">
+<ul>
+      <li>I want to access the cluster remotely, from a web browser on my macbook neo.</li>
+      <li>I want to run small (distributed) training and serving workloads.</li>
+      <li>I want to try new infrastructure quickly.</li>
+      <li>I want to be able to easily destroy and rebuild the cluster, so I can use the machine for other things (GTA VI, soon...).</li>
+    </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Architecture Diagram</h2>
+<h3 class="fig-cap">High-level design</h3>
+<div class="diagram-container">
+<svg viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-strategy-title architecture-strategy-desc" style="min-width:800px;max-width:800px">
+<title id="architecture-strategy-title">K3s Cluster at a glance</title>
+<desc id="architecture-strategy-desc">The MacBook Neo uses the desktop PC, where training and serving both run on the GPU.</desc>
+<defs>
+<marker id="architecture-strategy-req" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="288" fill="rgba(59, 59, 59, 0.03)"/>
+<rect x="380" y="56" width="424" height="176" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8" stroke-dasharray="5,4"/>
+<text x="792" y="84" fill="rgb(97, 97, 97)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">Desktop PC</text>
+<path d="M 316,144 H 378" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-strategy-req)"/>
+<rect x="156" y="108" width="160" height="72" rx="6" fill="rgb(255, 255, 255)"/>
+<rect x="156" y="108" width="160" height="72" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
+<text x="236" y="150" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
+<rect x="408" y="96" width="176" height="52" rx="6" fill="rgb(255, 255, 255)"/>
+<rect x="408" y="96" width="176" height="52" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="496" y="128" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Training</text>
+<rect x="600" y="96" width="176" height="52" rx="6" fill="rgb(255, 255, 255)"/>
+<rect x="600" y="96" width="176" height="52" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="688" y="128" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Serving</text>
+<rect x="408" y="160" width="368" height="44" rx="6" fill="rgb(255, 255, 255)"/>
+<rect x="408" y="160" width="368" height="44" rx="6" fill="rgba(59, 59, 59, 0.04)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="1"/>
+<text x="592" y="188" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RTX 5070 Ti</text>
+<g class="wl" aria-hidden="true">
+<path id="architecture-strategy-wl-route" d="M 236,144 L 392,144 L 392,122 L 496,122 L 496,182 L 688,182 L 688,122" fill="none" stroke="none"/>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0649;0.9134;1" dur="9.24s" repeatCount="indefinite"/>
+<animateMotion dur="9.24s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1623;0.2828;0.2998;0.3802;0.4776;0.5240;0.6213;0.7697;0.8161;0.9134;1.0000" keyPoints="0.0000;0.0000;0.2626;0.2997;0.4747;0.4747;0.5758;0.5758;0.8990;1.0000;1.0000;1.0000"><mpath href="#architecture-strategy-wl-route"/></animateMotion>
+<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="0.6s" repeatCount="indefinite"/>
+<ellipse cx="0" cy="15" rx="10" ry="2.5" fill="rgba(59,59,59,0.18)"/>
+<line x1="0" y1="-12" x2="0" y2="-17" stroke="rgb(59,59,59)" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="0" cy="-18.5" r="2.2" fill="rgb(0,95,184)"/>
+<rect x="-13" y="-12" width="26" height="22" rx="7" fill="rgb(58,120,177)" stroke="rgb(59,59,59)" stroke-width="1"/>
+<ellipse cx="-5" cy="-2" rx="2.6" ry="3.2" fill="#fff"/><ellipse cx="5" cy="-2" rx="2.6" ry="3.2" fill="#fff"/>
+<circle cx="-4.4" cy="-1.4" r="1.4" fill="rgb(59,59,59)"/><circle cx="5.6" cy="-1.4" r="1.4" fill="rgb(59,59,59)"/>
+<path d="M -3,5 Q 0,7.5 3,5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+</div>
+<h3 class="fig-cap">Architecture</h3>
+<div class="diagram-container">
+<svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-overview-title architecture-overview-desc" style="min-width:800px;max-width:800px">
+<title id="architecture-overview-title">K3s Cluster Design</title>
+<desc id="architecture-overview-desc">The MacBook Neo reaches the K3S Cluster over the Tailscale tailnet. Operators act through the Kubernetes API, which runs pipeline step pods, model server pods and RayCluster pods. Argo CD pulls desired state from GitHub.</desc>
+<defs>
+<marker id="architecture-overview-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"></polygon></marker>
+<marker id="architecture-overview-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(58, 120, 177)"></polygon></marker>
+<marker id="architecture-overview-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(95, 107, 118)"></polygon></marker>
+</defs>
+<rect x="0" y="0" width="960" height="720" fill="rgba(59, 59, 59, 0.03)"></rect>
+<!-- Zones -->
+
+<rect x="84" y="256" width="792" height="408" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"></rect>
+
+<text x="152" y="277" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">K3s Cluster</text>
+
+<!-- Arrows (behind nodes) -->
+
+<path d="M 252,116 V 292" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-arrow)"></path>
+
+<path d="M 452,116 V 428" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-arrow)"></path>
+
+<path d="M 252,356 V 428" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow-link)"></path>
+
+<path d="M 308,492 V 564" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow-link)"></path>
+
+<path d="M 508,84 H 668" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-arrow)"></path>
+
+<path d="M 760,292 V 116" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow-link)"></path>
+
+<path d="M 760,356 V 452 Q 760,460 752,460 H 508" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-arrow-link)"></path>
+<!-- Arrow labels -->
+
+
+<text x="464" y="161" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">kubectl</tspan></text>
+
+
+
+<text x="537" y="112" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">pushes</tspan></text>
+
+
+
+<text x="537" y="133" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">app definitions</tspan></text>
+
+
+
+<text x="748" y="182" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">pulls</tspan></text>
+
+
+
+<text x="748" y="203" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">app definitions</tspan></text>
+
+
+
+<text x="264" y="161" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">model development</tspan></text>
+
+
+
+<text x="264" y="398" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">create resources</tspan></text>
+
+
+
+<text x="583" y="422" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">applies</tspan></text>
+
+
+
+<text x="583" y="443" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">app definitions</tspan></text>
+
+
+
+<text x="320" y="534" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">runs</tspan></text>
+
+<!-- Nodes -->
+
+<rect x="108" y="52" width="400" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="108" y="52" width="400" height="64" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"></rect>
+<text x="308" y="81" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
+<text x="308" y="100" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow · Argo · K9s</text>
+
+
+<rect x="108" y="196" width="400" height="32" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="108" y="196" width="400" height="32" rx="6" fill="rgba(59, 59, 59, 0.03)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="308" y="218" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
+
+
+<rect x="668" y="52" width="184" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="668" y="52" width="184" height="64" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="760" y="81" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">GitOps Repo</text>
+<text x="760" y="100" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Bootstrap · Apps</text>
+
+
+<rect x="108" y="292" width="288" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="108" y="292" width="288" height="64" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="252" y="311.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Apps</text>
+<text x="252" y="330.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow Pipelines</text>
+<text x="252" y="349.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KServe · KubeRay</text>
+
+
+<rect x="668" y="292" width="184" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="668" y="292" width="184" height="64" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="760" y="330" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
+
+
+<rect x="108" y="428" width="400" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="108" y="428" width="400" height="64" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="308" y="466" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
+
+
+<rect x="108" y="564" width="400" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="108" y="564" width="400" height="64" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="308" y="593" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workloads</text>
+<text x="308" y="612" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline · vLLM Model · RayJob</text>
+
+<!-- Arrows that pass through a box -->
+<!-- Legend -->
+<g class="wl" aria-hidden="true">
+<path id="architecture-overview-wl-route" d="M 308,84 L 252,84 L 252,212 L 252,324 L 252,460 L 308,460 L 308,596" fill="none" stroke="none"/>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0579;0.9228;1" dur="10.36s" repeatCount="indefinite"/>
+<animateMotion dur="10.36s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1448;0.1834;0.2717;0.3586;0.4359;0.5228;0.6166;0.7034;0.7421;0.8359;0.9228;1.0000" keyPoints="0.0000;0.0000;0.0897;0.2949;0.2949;0.4744;0.4744;0.6923;0.6923;0.7821;1.0000;1.0000;1.0000"><mpath href="#architecture-overview-wl-route"/></animateMotion>
+<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="0.6s" repeatCount="indefinite"/>
+<ellipse cx="0" cy="15" rx="10" ry="2.5" fill="rgba(59,59,59,0.18)"/>
+<line x1="0" y1="-12" x2="0" y2="-17" stroke="rgb(59,59,59)" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="0" cy="-18.5" r="2.2" fill="rgb(0,95,184)"/>
+<rect x="-13" y="-12" width="26" height="22" rx="7" fill="rgb(58,120,177)" stroke="rgb(59,59,59)" stroke-width="1"/>
+<ellipse cx="-5" cy="-2" rx="2.6" ry="3.2" fill="#fff"/><ellipse cx="5" cy="-2" rx="2.6" ry="3.2" fill="#fff"/>
+<circle cx="-4.4" cy="-1.4" r="1.4" fill="rgb(59,59,59)"/><circle cx="5.6" cy="-1.4" r="1.4" fill="rgb(59,59,59)"/>
+<path d="M -3,5 Q 0,7.5 3,5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+</div>
+<h3 class="fig-cap">K3s Cluster detail</h3>
+<div class="diagram-container">
+<svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-deeper-title architecture-deeper-desc" style="min-width:800px;max-width:800px">
+<title id="architecture-deeper-title">K3s Cluster Design</title>
+<desc id="architecture-deeper-desc">The MacBook Neo reaches the K3S Cluster over the Tailscale tailnet. Operators act through the Kubernetes API, which runs pipeline step pods, model server pods and RayCluster pods. Argo CD pulls desired state from GitHub.</desc>
+<defs>
+<marker id="architecture-deeper-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"></polygon></marker>
+<marker id="architecture-deeper-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(58, 120, 177)"></polygon></marker>
+<marker id="architecture-deeper-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(95, 107, 118)"></polygon></marker>
+</defs>
+<rect x="0" y="0" width="960" height="720" fill="rgba(59, 59, 59, 0.03)"></rect>
+<!-- Zones -->
+
+<rect x="100" y="32" width="652" height="88" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"></rect>
+
+<text x="196" y="53" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">Tailscale Ingress</text>
+
+
+<rect x="100" y="152" width="652" height="288" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"></rect>
+
+<text x="136" y="173" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">Apps</text>
+
+
+<rect x="100" y="568" width="652" height="120" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8" stroke-dasharray="5,4"></rect>
+
+<text x="262" y="589" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-weight="600" text-anchor="middle">Linux desktop node (RTX 5070 Ti)</text>
+
+<!-- Arrows (behind nodes) -->
+
+<path d="M 214,100 V 188" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-arrow)"></path>
+
+<path d="M 426,100 V 188" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-arrow)"></path>
+
+<path d="M 638,100 V 272" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-arrow)"></path>
+
+<path d="M 736,304 H 776 Q 784,304 784,312 V 628 Q 784,636 776,636 H 736" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-arrow-link)"></path>
+
+<path d="M 116,388 H 76 Q 68,388 68,380 V 92 Q 68,84 76,84 H 100" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-arrow-link)"></path>
+
+<path d="M 638,336 V 356" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-arrow-link)"></path>
+
+<path d="M 426,440 V 472" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-arrow-link)"></path>
+
+<path d="M 426,536 V 568" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-arrow-link)"></path>
+<!-- Arrow labels -->
+
+
+<text x="438" y="462" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">create resources</tspan></text>
+
+
+
+<text x="438" y="558" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">runs</tspan></text>
+
+
+
+<text x="796" y="466" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">model</tspan></text>
+
+
+
+<text x="796" y="487" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">invocation</tspan></text>
+
+
+
+<text x="226" y="176" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">UI access</tspan></text>
+
+
+
+<text x="438" y="176" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">UI access</tspan></text>
+
+
+
+<text x="650" y="180" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">notebook</tspan></text>
+
+
+
+<text x="650" y="204" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start" xml:space="preserve"><tspan font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">access</tspan></text>
+
+<!-- Nodes -->
+
+<rect x="116" y="68" width="196" height="32" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="116" y="68" width="196" height="32" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="214" y="90" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp proxy</text>
+
+
+<rect x="328" y="68" width="196" height="32" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="328" y="68" width="196" height="32" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="426" y="90" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD proxy</text>
+
+
+<rect x="540" y="68" width="196" height="32" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="540" y="68" width="196" height="32" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="638" y="90" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KFP proxy</text>
+
+
+<rect x="116" y="356" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="116" y="356" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="214" y="385" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
+<text x="214" y="404" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
+
+
+<rect x="116" y="188" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="116" y="188" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="214" y="217" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp</text>
+<text x="214" y="236" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">UI</text>
+
+
+<rect x="328" y="188" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="328" y="188" width="196" height="64" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="426" y="217" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
+<text x="426" y="236" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
+
+
+<rect x="540" y="272" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="540" y="272" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="638" y="301" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow Pipelines</text>
+<text x="638" y="320" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MySQL · SeaweedFS</text>
+
+
+<rect x="116" y="272" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="116" y="272" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="214" y="301" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KubeRay</text>
+<text x="214" y="320" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
+
+
+<rect x="328" y="272" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="328" y="272" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="426" y="301" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KServe</text>
+<text x="426" y="320" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
+
+
+<rect x="540" y="356" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="540" y="356" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="638" y="385" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo Workflows</text>
+<text x="638" y="404" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
+
+
+<rect x="100" y="472" width="652" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="100" y="472" width="652" height="64" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<text x="426" y="510" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
+
+
+<rect x="116" y="604" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="116" y="604" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<path d="M 132,620 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<path d="M 138,626 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<path d="M 144,632 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<text x="238" y="642" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline</text>
+
+
+<rect x="328" y="604" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="328" y="604" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<path d="M 344,620 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<path d="M 350,626 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<path d="M 356,632 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<text x="450" y="642" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RayJob</text>
+
+
+<rect x="540" y="604" width="196" height="64" rx="6" fill="rgb(255, 255, 255)"></rect>
+<rect x="540" y="604" width="196" height="64" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"></rect>
+<path d="M 556,620 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<path d="M 562,626 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<path d="M 568,632 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"></path>
+<text x="662" y="642" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">vLLM endpoint</text>
+
+<!-- Arrows that pass through a box -->
+<!-- Legend -->
+<g class="wl" aria-hidden="true">
+<path id="architecture-deeper-wl-route" d="M 638,84 L 638,304 L 638,388 L 638,504 L 214,504 L 214,636" fill="none" stroke="none"/>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0466;0.9378;1" dur="12.87s" repeatCount="indefinite"/>
+<animateMotion dur="12.87s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1165;0.2386;0.3085;0.3552;0.4251;0.4895;0.5594;0.7947;0.8679;0.9378;1.0000" keyPoints="0.0000;0.0000;0.2254;0.2254;0.3115;0.3115;0.4303;0.4303;0.8648;1.0000;1.0000;1.0000"><mpath href="#architecture-deeper-wl-route"/></animateMotion>
+<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="0.6s" repeatCount="indefinite"/>
+<ellipse cx="0" cy="15" rx="10" ry="2.5" fill="rgba(59,59,59,0.18)"/>
+<line x1="0" y1="-12" x2="0" y2="-17" stroke="rgb(59,59,59)" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="0" cy="-18.5" r="2.2" fill="rgb(0,95,184)"/>
+<rect x="-13" y="-12" width="26" height="22" rx="7" fill="rgb(58,120,177)" stroke="rgb(59,59,59)" stroke-width="1"/>
+<ellipse cx="-5" cy="-2" rx="2.6" ry="3.2" fill="#fff"/><ellipse cx="5" cy="-2" rx="2.6" ry="3.2" fill="#fff"/>
+<circle cx="-4.4" cy="-1.4" r="1.4" fill="rgb(59,59,59)"/><circle cx="5.6" cy="-1.4" r="1.4" fill="rgb(59,59,59)"/>
+<path d="M -3,5 Q 0,7.5 3,5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+</div>
+  </section>
+
+  <!-- <section>
+    <h2>Paths</h2>
+    <table class="cmp">
+      <colgroup><col class="c1"><col><col><col class="c4"></colgroup>
+      <thead><tr><th scope="col">#</th><th scope="col">From and to</th><th scope="col">Through</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Browser to the Headlamp, KFP and Argo CD UIs</td><td>Tailnet, then Tailscale Operator</td><td>Planned</td></tr>
+        <tr><th scope="row">2</th><td>K9s to the Kubernetes API</td><td>Tailnet, then Tailscale Operator</td><td><span class="tag-warn">[UNVERIFIED SLOP]</span>Planned</td></tr>
+        <tr><th scope="row">3</th><td>KFP SDK to the KFP API and the vLLM model endpoints</td><td>Tailnet, then Tailscale Operator</td><td><span class="tag-warn">[UNVERIFIED SLOP]</span>Planned</td></tr>
+        <tr><th scope="row">4</th><td>MacBook to GitHub</td><td><code>git push</code></td><td>Working</td></tr>
+        <tr><th scope="row">5</th><td>Argo CD pulls the repo</td><td>Outgoing HTTPS from the K3S Cluster, not the tailnet</td><td>Planned</td></tr>
+        <tr><th scope="row">6</th><td>Headlamp, KFP and Argo CD use the Kubernetes API, which runs KFP steps and provisions KServe endpoints</td><td>Inside the cluster. Argo CD applies changes on manual Sync.</td><td>Headlamp only</td></tr>
+      </tbody>
+    </table>
+  </section> -->
+
+  <section id="example-workflow" class="prose">
+    <h2>Example Workflow</h2>
+    <div data-edit="example-workflow">
+<h3>Training and serving a nanoGPT-style model</h3>
+      <div class="wf-cols">
+      <div class="wf-col">
+      <h4>Step 1: Notebook Setup</h4>
+      <ol class="wf">
+        <li>From the MacBook, create a namespace, storage access, and r/w permissions.</li>
+        <li>From the MacBook, start a Kubeflow notebook on the cluster.</li>
+      </ol>
+      </div>
+      <div class="wf-col">
+      <h4>Step 2: Training</h4>
+      <ol class="wf" start="3">
+        <li>Write a KFP with 4 steps: data preparation, training, packaging and deployment</li>
+        <li>Data preparation: turn text into tokens.</li>
+        <li>Training: train a small LLM on the GPU.</li>
+        <li>Packaging: Serialize the model and save it to a cluster volume (a folder on my SSD).</li>
+        <li>Deployment: point KServe at the saved model, to host it as an InferenceService.</li>
+        <li>Run the pipeline!</li>
+        <li>Observe via Kubeflow, Headlamp, and K9s: hopefully, sweet sweet green checkmarks.</li>
+      </ol>
+      </div>
+      <div class="wf-col">
+      <h4>Step 3: Serving</h4>
+      <ol class="wf" start="10">
+        <li>KServe provisions a vLLM server on the GPU.</li>
+        <li>The server downloads the model from SeaweedFS and loads it onto the GPU.</li>
+        <li>Use the notebook to send some completions and get responses back.</li>
+        <li>Observe basic metrics like tok/s and GPU utilization.</li>
+      </ol>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="design-decisions" class="prose">
+    <h2>Design Decisions</h2>
+    <div data-edit="design-decisions">
+<h3>Some brief explainers on the choices I made along the way.</h3>
+    <h4>Linux Setup</h4>
+    <ol>
+      <li><b>Why Linux Mint?</b> It bolts a friendly UI on top of Ubuntu, so when I break things I can plug a monitor in.</li>
+      <li><b>Why K3s?</b> It's a popular small CNCF distribution, recommended in the KFP docs (and I trust those guys).</li>
+      <li><b>Why did I buy an RTX 5070 Ti?</b> Well, it's got 16GB VRAM and 896GB/s bandwidth, decent for small LLMs and GTA VI.
+        <ul>
+          <li>The 5070 fit in my case, and the 5060 Ti is only a bit cheaper, yet has ~half the bandwidth, which dictates tok/s.</li>
+        </ul>
+      </li>
+    </ol>
+    <h4>Cluster access and management</h4>
+    <ol start="4">
+      <li><b>Why Tailscale?</b> I wanted remote access to my cluster from my macbook, and tailscale is as secure, simple, and free as it gets.</li>
+      <li><b>Why Headlamp?</b> Headlamp is a user friendly CNCF subproject that exposes a web UI to browse the cluster.
+        <ul>
+          <li>I wanted something that could live on the cluster, yet be accessed by browser. My Neo has no ram for apps!</li>
+        </ul>
+      </li>
+      <li><b>Why Argo CD and the app-of-apps pattern?</b> I wanted to destroy and rebuild the cluster from pinned app definitions.
+        <ul>
+          <li>It's a very simple GitOps setup: I can just add to <code>apps/</code>, push to the repo, and Argo will pull it down and install it.</li>
+          <li><code>bootstrap/</code>: holds the one-time setup: the Tailscale operator, Argo itself, and one root app that points at <code>apps/</code>.</li>
+          <li><code>apps/</code>: holds the other apps, and Argo watches this folder. Each app gets a subfolder with installation instructions.</li>
+        </ul>
+      </li>
+    </ol>
+    <h4>Infrastructure</h4>
+    <ol start="7">
+      <li><b>Why K9s and Kubeflow Pipelines?</b> K9s is the go-to terminal UI. I know Kubeflow from work.</li>
+      <li><b>Why KServe and vLLM</b>, when llama.cpp, MLX, Basalt, Strata and other apps exist for running local LLMs?
+        <ul>
+          <li>I know it eats more ram, but I wanted similar behavior on my machine to a real prod environment.</li>
+        </ul>
+      </li>
+      <li><b>Why Ray?</b> I specifically wanted to fiddle around with Ray since it's becoming a standard for distributed AI workloads.</li>
+    </ol>
+    </div>
+  </section>
+
+  <section id="backlog" class="prose">
+    <h2>Infrastructure backlog</h2>
+    <div data-edit="backlog">
+    <ol>
+      <li>basic model registry (Kubeflow Model Registry?)</li>
+      <li>Istio ingress</li>
+      <li>Kubeflow Trainer v2</li>
+    </ol>
+    </div>
+  </section>
+</main>
+<script>
+/* Live editing for the Motivation, Requirements, Design Decisions and Example workflow text. Open the page with ?edit to edit.
+   Edits save in this browser (localStorage), together with the file text they were made against.
+   If the file has changed since, the file wins: old edits move to a backup key and a notice shows. */
+(function () {
+  var KEY = 'arch-text-edits-v3', BACKUP = 'arch-text-edits-v3-stale', saved = {}, stale = false;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
+  var els = document.querySelectorAll('[data-edit]'), base = {};
+  els.forEach(function (el) {
+    var k = el.dataset.edit, s = saved[k];
+    base[k] = norm(el.innerHTML);
+    if (!s) return;
+    if (s.base === base[k]) { el.innerHTML = s.html; }
+    else { stale = true; var old = {}; try { old = JSON.parse(localStorage.getItem(BACKUP) || '{}'); } catch (e) {}
+           old[k] = s; localStorage.setItem(BACKUP, JSON.stringify(old)); delete saved[k]; }
+  });
+  if (stale) localStorage.setItem(KEY, JSON.stringify(saved));
+  if (!new URLSearchParams(location.search).has('edit')) return;
+  document.body.classList.add('editing');
+  var bar = document.createElement('div'); bar.className = 'edit-bar';
+  bar.innerHTML = '<span id="edit-status"></span><button type="button" id="edit-copy">Copy HTML</button><button type="button" id="edit-reset">Reset</button>';
+  document.body.appendChild(bar);
+  var status = document.getElementById('edit-status');
+  status.textContent = stale ? 'The file changed since your last edits, so it shows the file. Old edits are in a backup.' : 'Editing. Saved in this browser.';
+  els.forEach(function (el) {
+    el.contentEditable = 'true';
+    el.addEventListener('input', function () {
+      saved[el.dataset.edit] = { base: base[el.dataset.edit], html: el.innerHTML };
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      status.textContent = 'Saved in this browser.';
+    });
+  });
+  document.getElementById('edit-copy').onclick = function () {
+    var out = []; els.forEach(function (el) { out.push('<!-- ' + el.dataset.edit + ' -->\n' + el.innerHTML.trim()); });
+    navigator.clipboard.writeText(out.join('\n\n')).then(function () { status.textContent = 'Copied.'; });
+  };
+  document.getElementById('edit-reset').onclick = function () {
+    localStorage.removeItem(KEY); location.reload();
+  };
+})();
+</script>
+</body>
+</html>
