@@ -1,11 +1,10 @@
-# The Istio Gateway that LLMInferenceService routes attach to.
-# The manifests live in manifests/llm/gateway, outside apps/, so the root app
-# does not apply them before the Gateway API CRDs and the kserve namespace exist.
-# Sync this after gateway-api and kubeflow-kserve.
+# Gemma 4 E2B, served by KServe on the GPU.
+# Sync this last, after gpu-operator and llm-serving-runtime.
+# There is one GPU: delete this app before syncing another model.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: llm-gateway
+  name: llm-serving-gemma-4-e2b
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -14,7 +13,7 @@ spec:
   source:
     repoURL: https://github.com/rvolchek/k8s-cluster-experimentation
     targetRevision: main
-    path: manifests/llm/gateway
+    path: manifests/llm-serving/models/gemma-4-e2b
   destination:
     server: https://kubernetes.default.svc
   syncPolicy:

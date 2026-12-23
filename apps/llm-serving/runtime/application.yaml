@@ -1,9 +1,10 @@
-# The llm namespace, the two KServe configs every model needs, and the models.
-# Sync this last, after gpu-operator, kubeflow-kserve and llm-gateway.
+# What every model shares: the namespace models run in, how vLLM starts, and how
+# requests reach a model. Each model is its own app under models/.
+# Sync this after kubeflow-kserve and llm-serving-gateway, and before any model.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: llm-models
+  name: llm-serving-runtime
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -12,7 +13,7 @@ spec:
   source:
     repoURL: https://github.com/rvolchek/k8s-cluster-experimentation
     targetRevision: main
-    path: manifests/llm/models
+    path: manifests/llm-serving/runtime
   destination:
     server: https://kubernetes.default.svc
   syncPolicy:
