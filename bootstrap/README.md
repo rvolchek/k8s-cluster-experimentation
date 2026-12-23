@@ -93,9 +93,9 @@ Argo CD pulls from the public repo on GitHub, so changes must be pushed first.
 sudo k3s kubectl apply -f bootstrap/argocd/root.yaml
 ```
 
-In the Argo CD UI, Sync `root`. It creates the Applications and plain manifests
-under `apps/`. Then Sync each Application (for example `headlamp`). Sync is
-manual by design, so diffs are reviewed first.
+In the Argo CD UI, Sync `root`. It creates the Applications under `apps/`; each
+app's own manifests live in `manifests/<app>/`. Then Sync each Application
+(for example `headlamp`). Sync is manual by design, so diffs are reviewed first.
 
 ## 7. Headlamp login token
 
