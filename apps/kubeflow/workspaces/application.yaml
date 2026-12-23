@@ -1,5 +1,9 @@
 # Kubeflow 26.10.0, wave 5 of 6 (synced by hand in order).
 # Kubeflow Workspaces (Notebooks v2): backend, controller and frontend.
+# Kubeflow ships no WorkspaceKind, so the Create workspace page is empty. The
+# second source adds only upstream's JupyterLab WorkspaceKind sample. The
+# directory block makes Argo CD apply that one file as plain YAML instead of the
+# samples kustomization, which also creates an example Workspace, PVCs and a Secret.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -9,10 +13,15 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  source:
-    repoURL: https://github.com/kubeflow/community-distribution
-    targetRevision: 26.10.0
-    path: applications/workspaces/overlays/istio
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/workspaces/overlays/istio
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/workspaces/upstream/controller/samples
+      directory:
+        include: jupyterlab_v1beta1_workspacekind.yaml
   destination:
     server: https://kubernetes.default.svc
   syncPolicy:
