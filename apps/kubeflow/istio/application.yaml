@@ -4,6 +4,8 @@
 # On k3s a LoadBalancer Service binds ports 80 and 443 on every node address
 # (ServiceLB), which would expose Kubeflow on the LAN. Access goes through
 # Tailscale instead.
+# Deviation 2: istio-cni-node mounts k3s's CNI folders (from Istio's own k3s
+# profile, profile-platform-k3s.yaml) instead of /opt/cni/bin and /etc/cni/net.d.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -33,6 +35,26 @@ spec:
               - op: replace
                 path: /spec/type
                 value: ClusterIP
+          - target:
+              kind: DaemonSet
+              name: istio-cni-node
+              namespace: kube-system
+            patch: |-
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: istio-cni-node
+                namespace: kube-system
+              spec:
+                template:
+                  spec:
+                    volumes:
+                      - name: cni-bin-dir
+                        hostPath:
+                          path: /var/lib/rancher/k3s/data/cni
+                      - name: cni-net-dir
+                        hostPath:
+                          path: /var/lib/rancher/k3s/agent/etc/cni/net.d
   destination:
     server: https://kubernetes.default.svc
   syncPolicy:
