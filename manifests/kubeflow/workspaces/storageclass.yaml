@@ -3,7 +3,7 @@
 # built-in local-path has no such label. This one stores data the same way
 # (a folder on the node's disk, settings copied from local-path), but with
 # Retain: deleting a volume keeps its folder until it is cleaned up by hand.
-# Applied directly by the root app.
+# Applied by the kubeflow-workspaces app (third source).
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
