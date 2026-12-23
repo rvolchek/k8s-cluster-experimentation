@@ -1,0 +1,31 @@
+# Kubeflow 26.10.0, wave 1 of 6 (synced by hand in order).
+# cert-manager issues certificates for the admission webhooks of later components.
+# The overlay does not include the base, so both folders are listed.
+# No destination namespace: the manifests use both cert-manager and kube-system.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-cert-manager
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/cert-manager/base
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/cert-manager/overlays/kubeflow
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

@@ -1,0 +1,41 @@
+# Kubeflow 26.10.0, wave 4 of 6 (synced by hand in order).
+# kubeflow namespace, Kubeflow roles, Kubeflow Istio resources, the Central
+# Dashboard (with the profile controller), and the example user namespace.
+# The user namespace is a Profile, whose CRD comes from the dashboard folder in
+# this same sync; the retry covers the first attempt if the CRD is not ready yet.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-core
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/kubeflow-namespace/base
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/kubeflow-roles/base
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/istio/kubeflow-istio-resources/base
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/dashboard/overlays/istio
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/user-namespace/base
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

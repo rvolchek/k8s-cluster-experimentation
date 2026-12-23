@@ -1,0 +1,27 @@
+# Kubeflow 26.10.0, wave 5 of 6 (synced by hand in order).
+# Kubeflow Pipelines, with pipeline definitions stored in the database and
+# SeaweedFS as the default S3 storage.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-pipelines
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kubeflow/community-distribution
+    targetRevision: 26.10.0
+    path: applications/pipeline/overlays
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

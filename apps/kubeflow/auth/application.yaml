@@ -1,0 +1,29 @@
+# Kubeflow 26.10.0, wave 3 of 6 (synced by hand in order).
+# OAuth2-Proxy (m2m-dex-only overlay, for any cluster type) and Dex, the login provider.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-auth
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/oauth2-proxy/overlays/m2m-dex-only
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/dex/overlays/oauth2-proxy
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

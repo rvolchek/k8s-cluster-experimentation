@@ -1,0 +1,30 @@
+# Kubeflow 26.10.0, wave 5 of 6 (synced by hand in order).
+# Kubeflow Hub: Model Registry (in the user namespace kubeflow-user-example-com,
+# created by the core wave) and Model Catalog (in the kubeflow namespace).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-hub
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/hub/overlays/model-registry
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/hub/overlays/model-catalog
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

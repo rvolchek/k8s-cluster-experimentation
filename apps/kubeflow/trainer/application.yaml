@@ -1,0 +1,26 @@
+# Kubeflow 26.10.0, wave 5 of 6 (synced by hand in order).
+# Kubeflow Trainer, in the kubeflow-system namespace.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-trainer
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kubeflow/community-distribution
+    targetRevision: 26.10.0
+    path: applications/trainer/overlays
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

@@ -1,0 +1,46 @@
+# Kubeflow 26.10.0, wave 2 of 6 (synced by hand in order).
+# Istio CRDs, the istio-system namespace, and Istio with the oauth2-proxy overlay.
+# Deviation from upstream: istio-ingressgateway is ClusterIP, not LoadBalancer.
+# On k3s a LoadBalancer Service binds ports 80 and 443 on every node address
+# (ServiceLB), which would expose Kubeflow on the LAN. Access goes through
+# Tailscale instead.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-istio
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/istio/istio-crds/base
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/istio/istio-namespace/base
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: common/istio/istio-install/overlays/oauth2-proxy
+      kustomize:
+        patches:
+          - target:
+              kind: Service
+              name: istio-ingressgateway
+              namespace: istio-system
+            patch: |-
+              - op: replace
+                path: /spec/type
+                value: ClusterIP
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

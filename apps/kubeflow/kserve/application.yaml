@@ -1,0 +1,31 @@
+# Kubeflow 26.10.0, wave 6 of 6 (synced by hand in order).
+# KServe (including the LLMInferenceService controller and CRDs) and the KServe UI.
+# Server-side apply is required here: the KServe CRDs are too large for the
+# last-applied annotation that client-side apply writes.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeflow-kserve
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/kserve/kserve
+    - repoURL: https://github.com/kubeflow/community-distribution
+      targetRevision: 26.10.0
+      path: applications/kserve/kserve-ui
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m
