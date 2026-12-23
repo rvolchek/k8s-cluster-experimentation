@@ -21,17 +21,7 @@ git clone --depth 1 --single-branch https://github.com/rvolchek/k8s-cluster-expe
 cd k8s-cluster-experimentation
 ```
 
-## 2. Add the Helm repos
-
-`sudo helm` uses root's repo cache, so add the repos with `sudo` too.
-
-```bash
-sudo helm repo add tailscale https://pkgs.tailscale.com/helmcharts
-sudo helm repo add argo https://argoproj.github.io/argo-helm
-sudo helm repo update
-```
-
-## 3. Create the Tailscale OAuth Secret by hand
+## 2. Create the Tailscale OAuth Secret by hand
 
 The operator chart reads a Secret named `operator-oauth` (keys `client_id` and
 `client_secret`) when no OAuth values are passed to Helm. `create` is used instead of `apply` so no copy is kept in
@@ -46,10 +36,13 @@ printf 'apiVersion: v1\nkind: Secret\nmetadata:\n  name: operator-oauth\n  names
 unset TS_ID TS_SECRET
 ```
 
-## 4. Install the Tailscale operator
+## 3. Install the Tailscale operator
+
+Charts are pulled with `--repo`, so no Helm repo is saved on the box.
 
 ```bash
-sudo helm install tailscale-operator tailscale/tailscale-operator \
+sudo helm install tailscale-operator tailscale-operator \
+  --repo https://pkgs.tailscale.com/helmcharts \
   --version 1.104.2 \
   -n tailscale \
   --kubeconfig /etc/rancher/k3s/k3s.yaml \
@@ -58,10 +51,11 @@ sudo helm install tailscale-operator tailscale/tailscale-operator \
 
 Check: the `tailscale-operator` device shows up in the Tailscale admin console.
 
-## 5. Install Argo CD
+## 4. Install Argo CD
 
 ```bash
-sudo helm install argocd argo/argo-cd \
+sudo helm install argocd argo-cd \
+  --repo https://argoproj.github.io/argo-helm \
   --version 10.20.9 \
   -n argocd --create-namespace \
   -f bootstrap/argocd/values.yaml \
@@ -69,7 +63,7 @@ sudo helm install argocd argo/argo-cd \
   --wait
 ```
 
-## 6. Expose the Argo CD UI over Tailscale
+## 5. Expose the Argo CD UI over Tailscale
 
 ```bash
 sudo k3s kubectl apply -f bootstrap/argocd/ingress.yaml
@@ -91,7 +85,7 @@ Log in, change the password under User Info, then delete the initial secret:
 sudo k3s kubectl -n argocd delete secret argocd-initial-admin-secret
 ```
 
-## 7. Apply the app-of-apps root
+## 6. Apply the app-of-apps root
 
 Argo CD pulls from the public repo on GitHub, so changes must be pushed first.
 
@@ -103,7 +97,7 @@ In the Argo CD UI, Sync `root`. It creates the Applications and plain manifests
 under `apps/`. Then Sync each Application (for example `headlamp`). Sync is
 manual by design, so diffs are reviewed first.
 
-## 8. Headlamp login token
+## 7. Headlamp login token
 
 After `headlamp` is synced, read the read-only login token and paste it into
 Headlamp at https://headlamp.<your-tailnet>.ts.net:
@@ -113,9 +107,11 @@ sudo k3s kubectl -n headlamp get secret headlamp-viewer-token \
   -o jsonpath='{.data.token}' | base64 -d; echo
 ```
 
-## 9. Delete the clone
+## 8. The clone (optional cleanup)
 
 Argo CD pulls from GitHub, so the box does not need the repo after bootstrap.
+Either delete it, or keep it and run `git pull` before reusing any file. Make
+changes on another machine and push them; never edit the box's copy.
 
 ```bash
 cd .. && rm -rf k8s-cluster-experimentation
