@@ -1,0 +1,17 @@
+# StorageClass for Kubeflow Workspaces volumes. The Workspaces UI only offers
+# StorageClasses labeled workspaces.kubeflow.org/can-use=true, and k3s's
+# built-in local-path has no such label. This one stores data the same way
+# (a folder on the node's disk, settings copied from local-path), but with
+# Retain: deleting a volume keeps its folder until it is cleaned up by hand.
+# Applied directly by the root app.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: workspaces-local
+  labels:
+    workspaces.kubeflow.org/can-use: "true"
+  annotations:
+    defaultVolumeType: local
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
