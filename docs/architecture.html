@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K3s Cluster Design</title>
+<title>K3s Cluster Design Doc</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Palette: Positron Light theme (posit-dev/positron, extensions/theme-defaults/themes/positron_light.json
@@ -25,10 +25,8 @@ h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; }
 h2 + .fig-cap { margin-top: -7px; }
 h2.fig-head { margin-bottom: 11px; }   /* heading sits straight above the Overview figure */
 .sub { margin: 0; color: var(--muted); }
-section { margin-top: 48px; }
+section { margin-top: 24px; }   /* same gap between every section, and below the subtitle */
 .sub + section { margin-top: 0; }
-#motivation { margin-top: 24px; }   /* space between the subtitle and the first section */
-#motivation + #requirements, #requirements + #design-decisions, #design-decisions + #backlog { margin-top: 32px; }   /* title, subtitle, heading, caption, figure: 16px visible gaps (line boxes add slack) */
 code { font-family: var(--font-tech); font-size: 0.86em; background: rgba(59,59,59,0.04); border: 1px solid var(--rule); padding: 0 4px; border-radius: 4px; }
 ol, ul { padding-left: 1.4em; margin: 0; }
 li { margin-bottom: 6px; }
@@ -70,6 +68,7 @@ details.collapsible > .body { padding: 12px 4px 0; }
 .prose li b { font-weight: 600; }
 .prose ul { margin-top: 4px; }
 .prose ul li { margin-bottom: 4px; }
+.prose li:last-child { margin-bottom: 0; }   /* no extra space under the last bullet, so section gaps stay 24px */
 
 /* Live editing: add ?edit to the URL. Edits save in this browser only. */
 body.editing [data-edit] { outline: 1px dashed var(--rule); outline-offset: 6px; border-radius: 2px; }
@@ -151,25 +150,32 @@ html[data-motion="step"] [data-motion-item] { transition: none !important; }
 </head>
 <body>
 <main>
-  <h1>K3s Cluster Design</h1>
-  <p class="sub">When the product manager says we have cluster at home:<br>
-cluster at home:</p>
+  <h1>K3s Cluster Design Doc</h1>
 
+
+  <section id="context" class="prose">
+    <h2>Context</h2>
+    <div data-edit="context">
+    <ol>
+      <li>Kubernetes is a 'cloud OS' used to run large production systems (e.g. Netflix) across many machines with high availability.
+        <ul>
+          <li>In machine learning, this is useful to manage the entire lifecycle: training, serving, governance, monitoring, etc.</li>
+        </ul>
+      </li>
+      <li>I decided to build my own little kubernetes cluster at home. It's a basic implementation of an AI infrastructure platform.</li>
+    </ol>
+    </div>
+  </section>
   <section id="motivation" class="prose">
     <h2>Motivation</h2>
     <div data-edit="motivation">
-<h3>I thought this would be a fun project for 2 reasons:</h3>
     <ol>
-      <li><b>A little reference environment is useful.</b> This cluster is a very basic implementation of an AI infrastructure platform.
+      <li>A little reference environment is useful: 
         <ul>
-          <li>I can try something new pretty quickly, without having to handle enterprise complexity (access, risk requirements, etc).</li>
-          <li>It's also useful to cleanly compare solutions; in an enterprise setup, capabilities are often bundled in complex ways.</li>
-        </ul>
-      </li>
-      <li><b>The love of the game.</b> Couldn't this just be a Jupyter notebook? Probably- but I had an old desktop PC lying around.
-        <ul>
-          <li>It's helpful to expand my horizons, which pays dividends in user empathy, ideation, and 'build-vs-buy' decisions.</li>
-          <li>It's an easy way to gain experience with Kubernetes and GitOps, to keep up with engineering partners.</li>
+          <li>I can try new tools quickly without production complexity (onboarding, approvals, risk).</li>
+          <li>Expanding my horizons pays dividends in user empathy, ideation, and 'build-vs-buy' decisions.</li>
+          <li>Gaining experience with Kubernetes and GitOps helps me work with engineering partners.</li>
+          <li>Could I have just used a notebook? Probably, but I couldn't justify a GPU solely for GTA VI.</li>
         </ul>
       </li>
     </ol>
@@ -180,10 +186,9 @@ cluster at home:</p>
     <h2>Requirements</h2>
     <div data-edit="requirements">
 <ul>
+      <li>I want to be able to easily destroy and rebuild the cluster and workloads.</li>
       <li>I want to access the cluster remotely, from a web browser on my MacBook Neo.</li>
       <li>I want to run small (distributed) training and serving workloads.</li>
-      <li>I want to try new infrastructure quickly.</li>
-      <li>I want to be able to easily destroy and rebuild the cluster, so I can use the machine for other things (GTA VI, soon...).</li>
     </ul>
     </div>
   </section>
@@ -556,7 +561,7 @@ cluster at home:</p>
       <li><b>Why K3s?</b> It's a popular small CNCF distribution, recommended in the KFP docs (and I trust those guys).</li>
       <li><b>Why did I buy an RTX 5070 Ti?</b> Well, it's got 16GB VRAM and 896GB/s bandwidth, decent for small LLMs and GTA VI.
         <ul>
-          <li>The 5070 fit in my case, and the 5060 Ti is only a bit cheaper, yet has ~half the bandwidth, which dictates tok/s.</li>
+          <li>The 5060 Ti is cheaper but half the bandwidth, which dictates tok/s. And the larger 5070 Ti still fit my case.</li>
         </ul>
       </li>
     </ol>
@@ -576,7 +581,7 @@ cluster at home:</p>
         </ul>
       </li>
     </ol>
-    <h4>Infrastructure</h4>
+    <h4>Applications</h4>
     <ol start="7">
       <li><b>Why K9s and Kubeflow Pipelines?</b> K9s is the go-to terminal UI. I know Kubeflow from work.</li>
       <li><b>Why KServe and vLLM</b>, when llama.cpp, MLX, Basalt, Strata and other apps exist for running local LLMs?
@@ -593,8 +598,9 @@ cluster at home:</p>
     <h2>Infrastructure backlog</h2>
     <div data-edit="backlog">
     <ol>
+      <li>SSO everywhere</li>
       <li>vLLM metrics</li>
-      <li>SSO</li>
+      <li>GPU slicing</li>
     </ol>
     </div>
   </section>
