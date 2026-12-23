@@ -1,0 +1,35 @@
+# NVIDIA GPU Operator: lets pods request the RTX 5070 Ti as nvidia.com/gpu.
+# driver off: the NVIDIA driver is already installed on the host.
+# nriPluginEnabled: the toolkit plugs into containerd without editing its
+# config or restarting it, so k3s needs no custom containerd paths.
+# dcgmExporter off: there is no Prometheus here to read GPU metrics.
+# Sync this before llm-models.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gpu-operator
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://helm.ngc.nvidia.com/nvidia
+    chart: gpu-operator
+    targetRevision: v26.7.3
+    helm:
+      valuesObject:
+        driver:
+          enabled: false
+        cdi:
+          enabled: true
+          nriPluginEnabled: true
+        dcgmExporter:
+          enabled: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gpu-operator
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

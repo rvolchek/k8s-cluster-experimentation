@@ -1,0 +1,82 @@
+# The pod template KServe applies to every single-node LLMInferenceService.
+# The controller looks for this exact name and fails without it, and Kubeflow
+# 26.10.0 deletes the upstream copy. Trimmed from KServe v0.21.0.
+# vLLM v0.34.0 is built on CUDA 13.0; the host driver supports up to 13.2.
+# User 2000 in group 0 is the non-root "vllm" user built into the image.
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceServiceConfig
+metadata:
+  name: kserve-config-llm-template
+  namespace: llm
+spec:
+  template:
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 2000
+      runAsGroup: 0
+      fsGroup: 2000
+      seccompProfile:
+        type: RuntimeDefault
+    containers:
+      - name: main
+        image: vllm/vllm-openai:v0.34.0@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+        imagePullPolicy: IfNotPresent
+        command:
+          - /bin/bash
+          - -c
+          - >-
+            exec vllm serve /mnt/models
+            --served-model-name "{{ .Spec.Model.Name }}"
+            --port 8000
+            ${VLLM_ADDITIONAL_ARGS}
+        env:
+          - name: HOME
+            value: /home
+        ports:
+          - containerPort: 8000
+            protocol: TCP
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 5
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 10
+        volumeMounts:
+          - name: home
+            mountPath: /home
+          - name: tmp-dir
+            mountPath: /tmp
+          - name: dshm
+            mountPath: /dev/shm
+    terminationGracePeriodSeconds: 60
+    volumes:
+      - name: home
+        emptyDir: {}
+      - name: tmp-dir
+        emptyDir: {}
+      - name: dshm
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi

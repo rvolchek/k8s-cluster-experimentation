@@ -1,0 +1,19 @@
+# Kubeflow's global-deny-all policy in istio-system applies to every Istio
+# proxy, so this gateway would refuse every request without an allow rule.
+# The gateway Service is ClusterIP, so only pods in the cluster can reach it.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-model-requests
+  namespace: kserve
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: kserve-ingress-gateway
+  action: ALLOW
+  rules:
+    - to:
+        - operation:
+            ports:
+              - "80"

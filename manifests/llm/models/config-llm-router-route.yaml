@@ -1,0 +1,38 @@
+# The HTTPRoute KServe creates for each model: /<namespace>/<name>/... on the
+# gateway goes to that model's Service. The controller looks for this exact
+# name, and Kubeflow 26.10.0 deletes the upstream copy.
+# A timeout of 0s means no limit, so long answers are not cut off.
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceServiceConfig
+metadata:
+  name: kserve-config-llm-router-route
+  namespace: llm
+spec:
+  router:
+    route:
+      http:
+        spec:
+          parentRefs:
+            - group: gateway.networking.k8s.io
+              kind: Gateway
+              name: "{{ .GlobalConfig.IngressGatewayName }}"
+              namespace: "{{ .GlobalConfig.IngressGatewayNamespace }}"
+          rules:
+            - matches:
+                - path:
+                    type: PathPrefix
+                    value: "/{{ .ObjectMeta.Namespace }}/{{ .ObjectMeta.Name }}"
+              filters:
+                - type: URLRewrite
+                  urlRewrite:
+                    path:
+                      type: ReplacePrefixMatch
+                      replacePrefixMatch: /
+              backendRefs:
+                - kind: Service
+                  name: "{{ ChildName .ObjectMeta.Name `-kserve-workload-svc` }}"
+                  port: 8000
+                  weight: 1
+              timeouts:
+                request: 0s
+                backendRequest: 0s
