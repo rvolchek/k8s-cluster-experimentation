@@ -1,0 +1,8 @@
+# Models run here, outside the Kubeflow profile namespaces, without an Istio
+# sidecar (there is no istio-injection label).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
