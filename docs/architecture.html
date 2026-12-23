@@ -340,7 +340,7 @@ html[data-motion="step"] [data-motion-item] { transition: none !important; }
 </ol>
 <div class="diagram-container">
 <svg viewBox="0 0 960 920" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-deeper-title architecture-deeper-desc" style="min-width:800px;max-width:800px">
-<title id="architecture-deeper-title">Detailed cluster view: training and serving a small model</title>
+<title id="architecture-deeper-title">Let's look at the cluster in detail, to train and serve a small model</title>
 <desc id="architecture-deeper-desc">On the MacBook, I can create a namespace and start a Kubeflow notebook on the cluster. Train a small model by writing a pipeline with 4 steps: data preparation, training, packaging and deployment. Run the pipeline, and observe via Kubeflow, Headlamp, and K9s: hopefully, sweet sweet green checkmarks. Time to serve it: KServe provisions a vLLM server, which loads the model onto the GPU. Use the notebook to send some completions and get responses back. Observe tok/s and GPU utilization.</desc>
 <defs>
 <marker id="architecture-deeper-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"></polygon></marker>
