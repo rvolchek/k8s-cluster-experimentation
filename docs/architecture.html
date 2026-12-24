@@ -35,7 +35,7 @@ a { color: var(--link); }
 .diagram-container svg { width: 100%; display: block; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
 .diagram-container svg.fig-narrow { display: none; max-width: 440px; margin: 0 auto; }
 /* Below 848px the 800px figures no longer fit, so a portrait version of each one shows instead.
-   Its 16px text on a 344-unit frame stays above 13px down to a 320px screen. */
+   Its 14 to 15px text on a 384-unit frame shows at about 12 to 13px on a 360px phone, to leave space around the labels. */
 @media screen and (max-width: 847px) {
   main { padding: 28px 16px 56px; }
   .diagram-container svg.fig-wide { display: none; }
@@ -221,29 +221,29 @@ html[data-motion="step"] [data-motion-item] { transition: none !important; }
 <rect x="408" y="160" width="368" height="44" rx="6" fill="rgba(59, 59, 59, 0.04)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="1"/>
 <text x="592" y="188" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RTX 5070 Ti</text>
 </svg>
-<svg class="fig-narrow" viewBox="0 0 344 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-strategy-narrow-title architecture-strategy-narrow-desc">
+<svg class="fig-narrow" viewBox="0 0 384 328" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-strategy-narrow-title architecture-strategy-narrow-desc">
 <title id="architecture-strategy-narrow-title">High-level design</title>
 <desc id="architecture-strategy-narrow-desc">MacBook Neo connects to the Desktop PC, which runs Training and Serving on the RTX 5070 Ti.</desc>
 <defs>
 <marker id="architecture-strategy-narrow-req" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"/></marker>
 <marker id="architecture-strategy-narrow-sys" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(95, 107, 118)"/></marker>
 </defs>
-<rect x="0" y="0" width="344" height="304" fill="rgba(59, 59, 59, 0.03)"/>
-<rect x="16" y="120" width="312" height="160" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8" stroke-dasharray="5,4"/>
-<text x="316" y="144" fill="rgb(97, 97, 97)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">Desktop PC</text>
-<path d="M 172,80 V 118" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-strategy-narrow-req)"/>
-<rect x="92" y="24" width="160" height="56" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="92" y="24" width="160" height="56" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
-<text x="172.0" y="57.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
-<rect x="32" y="156" width="132" height="52" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="156" width="132" height="52" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="98.0" y="187.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Training</text>
-<rect x="180" y="156" width="132" height="52" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="180" y="156" width="132" height="52" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="246.0" y="187.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Serving</text>
-<rect x="32" y="220" width="280" height="44" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="220" width="280" height="44" rx="6" fill="rgba(59, 59, 59, 0.04)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="1"/>
-<text x="172.0" y="247.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RTX 5070 Ti</text>
+<rect x="0" y="0" width="384" height="328" fill="rgba(59, 59, 59, 0.03)"/>
+<rect x="32" y="132" width="320" height="168" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8" stroke-dasharray="5,4"/>
+<text x="340" y="157" fill="rgb(97, 97, 97)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">Desktop PC</text>
+<path d="M 192,84 V 130" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-strategy-narrow-req)"/>
+<rect x="112" y="28" width="160" height="56" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="112" y="28" width="160" height="56" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
+<text x="192" y="61" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
+<rect x="48" y="172" width="136" height="52" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="48" y="172" width="136" height="52" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="116" y="203" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Training</text>
+<rect x="200" y="172" width="136" height="52" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="200" y="172" width="136" height="52" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="268" y="203" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Serving</text>
+<rect x="48" y="240" width="288" height="44" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="48" y="240" width="288" height="44" rx="6" fill="rgba(59, 59, 59, 0.04)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="1"/>
+<text x="192" y="267" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RTX 5070 Ti</text>
 </svg>
 </div>
 <div data-motion-root data-motion-mode="step" data-step-count="3" data-step-current="3" data-frame="static" data-static-frame="complete">
@@ -340,77 +340,77 @@ html[data-motion="step"] [data-motion-item] { transition: none !important; }
 <text x="308" y="612" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline · vLLM Model · RayJob · TrainJob</text>
 </g>
 </svg>
-<svg class="fig-narrow" viewBox="0 0 344 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-overview-narrow-title architecture-overview-narrow-desc">
+<svg class="fig-narrow" viewBox="0 0 384 856" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-overview-narrow-title architecture-overview-narrow-desc">
 <title id="architecture-overview-narrow-title">Architecture</title>
 <desc id="architecture-overview-narrow-desc">I access the cluster remotely from the web browser on my MacBook Neo. I push new cluster apps to a GitOps repo. Argo watches it for new app definitions and applies them to the cluster. Modeling happens on the cluster via notebook, distributed compute, workflow orchestration, and a model server.</desc>
 <defs>
 <marker id="architecture-overview-narrow-req" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"/></marker>
 <marker id="architecture-overview-narrow-sys" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(95, 107, 118)"/></marker>
 </defs>
-<rect x="0" y="0" width="344" height="780" fill="rgba(59, 59, 59, 0.03)"/>
-<rect x="8" y="324" width="328" height="440" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"/>
-<text x="72" y="347" fill="rgb(95, 107, 118)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">K3s Cluster</text>
+<rect x="0" y="0" width="384" height="856" fill="rgba(59, 59, 59, 0.03)"/>
+<rect x="16" y="372" width="352" height="460" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"/>
+<text x="88" y="397" fill="rgb(95, 107, 118)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">K3s Cluster</text>
 <g data-motion-item data-step="2">
-<path d="M 132,148 V 84" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-narrow-req)"/>
-<text x="124" y="112" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">pushes</text>
-<text x="124" y="132" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">app definitions</text>
-<path d="M 262,360 V 84" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
-<text x="254" y="112" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">pulls</text>
-<text x="254" y="132" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">app definitions</text>
-<path d="M 212,424 V 556" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
-<text x="220" y="484" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">applies</text>
-<text x="220" y="504" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">app definitions</text>
+<path d="M 152,160 V 88" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-narrow-req)"/>
+<text x="142" y="119" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">pushes</text>
+<text x="142" y="137" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">app definitions</text>
+<path d="M 288,416 V 88" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
+<text x="278" y="119" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">pulls</text>
+<text x="278" y="137" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">app definitions</text>
+<path d="M 240,480 V 620" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
+<text x="250" y="540" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">applies</text>
+<text x="250" y="558" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">app definitions</text>
 </g>
 <g data-motion-item data-step="1">
-<path d="M 60,228 V 360" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-narrow-req)"/>
-<text x="68" y="250" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">model</text>
-<text x="68" y="270" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">development</text>
-<path d="M 186,228 V 556" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-narrow-req)"/>
-<text x="194" y="260" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">kubectl</text>
+<path d="M 76,244 V 416" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-narrow-req)"/>
+<text x="86" y="272" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">model</text>
+<text x="86" y="290" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">development</text>
+<path d="M 206,244 V 620" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-overview-narrow-req)"/>
+<text x="216" y="281" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">kubectl</text>
 </g>
 <g data-motion-item data-step="3">
-<path d="M 60,496 V 556" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
-<text x="68" y="522" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">create</text>
-<text x="68" y="542" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">resources</text>
-<path d="M 172,612 V 660" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
-<text x="180" y="641" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">runs</text>
+<path d="M 76,552 V 620" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
+<text x="86" y="582" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">create</text>
+<text x="86" y="600" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">resources</text>
+<path d="M 192,676 V 728" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-overview-narrow-sys)"/>
+<text x="202" y="706" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">runs</text>
 </g>
 <g data-motion-item data-step="1">
-<rect x="20" y="148" width="216" height="80" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="20" y="148" width="216" height="80" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
-<text x="128.0" y="174.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
-<text x="128.0" y="193.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow</text>
-<text x="128.0" y="212.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo · K9s</text>
-<rect x="20" y="284" width="216" height="32" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="20" y="284" width="216" height="32" rx="6" fill="rgba(59, 59, 59, 0.03)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="128.0" y="305.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
+<rect x="32" y="160" width="224" height="84" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="32" y="160" width="224" height="84" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
+<text x="144" y="188" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
+<text x="144" y="207" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow</text>
+<text x="144" y="226" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo · K9s</text>
+<rect x="32" y="308" width="224" height="36" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="32" y="308" width="224" height="36" rx="6" fill="rgba(59, 59, 59, 0.03)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="144" y="331" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
 </g>
 <g data-motion-item data-step="2">
-<rect x="20" y="24" width="304" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="20" y="24" width="304" height="60" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172.0" y="50.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">GitOps Repo</text>
-<text x="172.0" y="69.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Bootstrap · Apps</text>
-<rect x="200" y="360" width="124" height="64" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="200" y="360" width="124" height="64" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="262.0" y="397.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
+<rect x="32" y="28" width="320" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="32" y="28" width="320" height="60" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="53.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">GitOps Repo</text>
+<text x="192" y="72.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Bootstrap · Apps</text>
+<rect x="224" y="416" width="128" height="64" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="224" y="416" width="128" height="64" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="288" y="453" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
 </g>
 <g data-motion-item data-step="3">
-<rect x="20" y="360" width="152" height="136" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="20" y="360" width="152" height="136" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="96.0" y="386.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Apps</text>
-<text x="96.0" y="405.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Istio</text>
-<text x="96.0" y="424.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workspaces</text>
-<text x="96.0" y="443.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow Pipelines</text>
-<text x="96.0" y="462.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Trainer · KServe</text>
-<text x="96.0" y="481.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KubeRay · Hub</text>
-<rect x="20" y="556" width="304" height="56" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="20" y="556" width="304" height="56" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172.0" y="589.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
-<rect x="20" y="660" width="304" height="80" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="20" y="660" width="304" height="80" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172.0" y="686.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workloads</text>
-<text x="172.0" y="705.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline · vLLM Model</text>
-<text x="172.0" y="724.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RayJob · TrainJob</text>
+<rect x="32" y="416" width="156" height="136" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="32" y="416" width="156" height="136" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="110" y="441.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Apps</text>
+<text x="110" y="460.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Istio</text>
+<text x="110" y="479.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workspaces</text>
+<text x="110" y="498.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow Pipelines</text>
+<text x="110" y="517.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Trainer · KServe</text>
+<text x="110" y="536.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KubeRay · Hub</text>
+<rect x="32" y="620" width="320" height="56" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="32" y="620" width="320" height="56" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="653" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
+<rect x="32" y="728" width="320" height="84" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="32" y="728" width="320" height="84" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="756" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workloads</text>
+<text x="192" y="775" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline · vLLM Model</text>
+<text x="192" y="794" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RayJob · TrainJob</text>
 </g>
 </svg>
 </div>
@@ -592,160 +592,160 @@ html[data-motion="step"] [data-motion-item] { transition: none !important; }
 <text x="308" y="100" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow · Argo · K9s</text>
 </g>
 </svg>
-<svg class="fig-narrow" viewBox="0 0 344 1036" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-deeper-narrow-title architecture-deeper-narrow-desc">
+<svg class="fig-narrow" viewBox="0 0 384 1126" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-deeper-narrow-title architecture-deeper-narrow-desc">
 <title id="architecture-deeper-narrow-title">Let's look at the cluster in detail, to train and serve a small model</title>
 <desc id="architecture-deeper-narrow-desc">On the MacBook, I can create a namespace and start a Kubeflow notebook on the cluster. Train a small model by writing a pipeline with 4 steps: data preparation, training, packaging and deployment. Run the pipeline, and observe via Kubeflow, Headlamp, and K9s: hopefully, sweet sweet green checkmarks. Time to serve it: KServe provisions a vLLM server, which loads the model onto the GPU. Use the notebook to send some completions and get responses back. Observe tok/s and GPU utilization.</desc>
 <defs>
 <marker id="architecture-deeper-narrow-req" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(0, 95, 184)"/></marker>
 <marker id="architecture-deeper-narrow-sys" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgb(95, 107, 118)"/></marker>
 </defs>
-<rect x="0" y="0" width="344" height="1036" fill="rgba(59, 59, 59, 0.03)"/>
-<rect data-zone="z-ing" x="24" y="104" width="296" height="96" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"/>
-<text x="36" y="127" fill="rgb(95, 107, 118)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Tailscale ingress</text>
-<rect data-zone="z-apps" x="24" y="224" width="296" height="500" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"/>
-<text x="32" y="247" fill="rgb(95, 107, 118)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Apps</text>
-<rect data-zone="z-node" x="24" y="872" width="296" height="144" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8" stroke-dasharray="5,4"/>
-<text x="36" y="895" fill="rgb(95, 107, 118)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Linux desktop node (RTX 5070 Ti)</text>
-<path data-box="a-mac" d="M 172,80 V 102" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
-<path data-box="a-hl" d="M 76,188 V 260" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
-<path data-box="a-acd" d="M 172,188 V 260" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
-<path data-box="a-kfp" d="M 268,188 V 260" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
-<path data-box="a-ws" d="M 268,356 V 376" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
-<path data-box="a-sub" d="M 244,436 V 456" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
-<path data-box="a-inv" d="M 312,406 H 324 Q 332,406 332,414 V 948 Q 332,956 324,956 H 312" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
-<path data-box="a-ts" d="M 32,406 H 20 Q 12,406 12,398 V 170 Q 12,162 16,162 H 24" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
-<path data-box="a-api" d="M 72,724 V 780" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
-<path data-box="a-node" d="M 172,836 V 872" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
-<text data-box="a-api" x="80" y="757" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">create resources</text>
-<text data-box="a-node" x="180" y="859" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">runs</text>
-<text data-box="a-inv" x="324" y="748" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">model</text>
-<text data-box="a-inv" x="324" y="768" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">invocation</text>
+<rect x="0" y="0" width="384" height="1126" fill="rgba(59, 59, 59, 0.03)"/>
+<rect data-zone="z-ing" x="30" y="112" width="324" height="108" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"/>
+<text x="44" y="137" fill="rgb(95, 107, 118)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Tailscale ingress</text>
+<rect data-zone="z-apps" x="30" y="252" width="324" height="536" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8"/>
+<text x="44" y="277" fill="rgb(95, 107, 118)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Apps</text>
+<rect data-zone="z-node" x="30" y="948" width="324" height="154" rx="8" fill="rgba(59, 59, 59, 0.03)" stroke="rgba(59, 59, 59, 0.25)" stroke-width="0.8" stroke-dasharray="5,4"/>
+<text x="44" y="973" fill="rgb(95, 107, 118)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">Linux desktop node (RTX 5070 Ti)</text>
+<path data-box="a-mac" d="M 192,84 V 110" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
+<path data-box="a-hl" d="M 89,204 V 292" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
+<path data-box="a-acd" d="M 192,204 V 292" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
+<path data-box="a-kfp" d="M 295,204 V 292" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
+<path data-box="a-ws" d="M 295,396 V 420" fill="none" stroke="rgb(0, 95, 184)" stroke-width="1.2" marker-end="url(#architecture-deeper-narrow-req)"/>
+<path data-box="a-sub" d="M 270,480 V 504" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
+<path data-box="a-inv" d="M 340,450 H 362 Q 370,450 370,458 V 1028 Q 370,1036 362,1036 H 340" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
+<path data-box="a-ts" d="M 44,450 H 22 Q 14,450 14,442 V 185 Q 14,177 18,177 H 30" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
+<path data-box="a-api" d="M 89,788 V 852" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
+<path data-box="a-node" d="M 192,908 V 948" fill="none" stroke="rgb(95, 107, 118)" stroke-width="1.2" stroke-dasharray="1,4" stroke-linecap="round" marker-end="url(#architecture-deeper-narrow-sys)"/>
+<text data-box="a-api" x="99" y="825" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">create resources</text>
+<text data-box="a-node" x="202" y="933" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="start">runs</text>
+<text data-box="a-inv" x="360" y="816" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">model</text>
+<text data-box="a-inv" x="360" y="834" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="end">invocation</text>
 <g data-box="mac">
-<rect x="24" y="20" width="296" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="24" y="20" width="296" height="60" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
-<text x="172.0" y="46.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
-<text x="172.0" y="65.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow · Argo · K9s</text>
+<rect x="30" y="24" width="324" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="30" y="24" width="324" height="60" rx="6" fill="rgba(58, 120, 177, 0.08)" stroke="rgb(58, 120, 177)" stroke-width="1"/>
+<text x="192" y="49.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MacBook Neo</text>
+<text x="192" y="68.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp · Kubeflow · Argo · K9s</text>
 </g>
 <g data-box="hlp">
-<rect x="32" y="136" width="88" height="52" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="136" width="88" height="52" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="76.0" y="158.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp</text>
-<text x="76.0" y="177.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">proxy</text>
+<rect x="44" y="150" width="90" height="54" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="150" width="90" height="54" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="89" y="172.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp</text>
+<text x="89" y="191.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">proxy</text>
 </g>
 <g data-box="acp">
-<rect x="128" y="136" width="88" height="52" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="128" y="136" width="88" height="52" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172.0" y="158.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
-<text x="172.0" y="177.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">proxy</text>
+<rect x="147" y="150" width="90" height="54" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="147" y="150" width="90" height="54" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="172.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
+<text x="192" y="191.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">proxy</text>
 </g>
 <g data-box="kfpp">
-<rect x="224" y="136" width="88" height="52" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="224" y="136" width="88" height="52" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="268.0" y="158.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow</text>
-<text x="268.0" y="177.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">proxy</text>
+<rect x="250" y="150" width="90" height="54" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="250" y="150" width="90" height="54" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="295" y="172.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow</text>
+<text x="295" y="191.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">proxy</text>
 </g>
 <g data-box="hlui">
-<rect x="32" y="260" width="88" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="260" width="88" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="76.0" y="304.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp</text>
-<text x="76.0" y="323.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">UI</text>
+<rect x="44" y="292" width="90" height="104" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="292" width="90" height="104" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="89" y="339.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Headlamp</text>
+<text x="89" y="358.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">UI</text>
 </g>
 <g data-box="acd">
-<rect x="128" y="260" width="88" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="128" y="260" width="88" height="96" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172.0" y="294.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
-<text x="172.0" y="313.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">server ·</text>
-<text x="172.0" y="332.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
+<rect x="147" y="292" width="90" height="104" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="147" y="292" width="90" height="104" rx="6" fill="rgba(88, 92, 246, 0.04)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="330" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
+<text x="192" y="349" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">server ·</text>
+<text x="192" y="368" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
 </g>
 <g data-box="istio">
-<rect x="224" y="260" width="88" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="224" y="260" width="88" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="268.0" y="285.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Istio</text>
-<text x="268.0" y="304.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">ingress</text>
-<text x="268.0" y="323.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow</text>
-<text x="268.0" y="342.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">access</text>
+<rect x="250" y="292" width="90" height="104" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="250" y="292" width="90" height="104" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="295" y="320.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Istio</text>
+<text x="295" y="339.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">ingress</text>
+<text x="295" y="358.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow</text>
+<text x="295" y="377.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">access</text>
 </g>
 <g data-box="tsop">
-<rect x="32" y="376" width="136" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="376" width="136" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="100.0" y="402.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
-<text x="100.0" y="421.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
+<rect x="44" y="420" width="140" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="420" width="140" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="114" y="445.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Tailscale</text>
+<text x="114" y="464.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
 </g>
 <g data-box="ws">
-<rect x="176" y="376" width="136" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="176" y="376" width="136" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="244.0" y="402.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workspaces</text>
-<text x="244.0" y="421.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Notebooks v2</text>
+<rect x="200" y="420" width="140" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="200" y="420" width="140" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="270" y="445.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Workspaces</text>
+<text x="270" y="464.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Notebooks v2</text>
 </g>
 <g data-box="ksv">
-<rect x="32" y="456" width="136" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="456" width="136" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="100.0" y="490.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KServe</text>
-<text x="100.0" y="509.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">LLMInference</text>
-<text x="100.0" y="528.5" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Service</text>
+<rect x="44" y="504" width="140" height="100" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="504" width="140" height="100" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="114" y="540" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KServe</text>
+<text x="114" y="559" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">LLMInference</text>
+<text x="114" y="578" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Service</text>
 </g>
 <g data-box="kfp">
-<rect x="176" y="456" width="136" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="176" y="456" width="136" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="244.0" y="481.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow</text>
-<text x="244.0" y="500.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipelines</text>
-<text x="244.0" y="519.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MySQL ·</text>
-<text x="244.0" y="538.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">SeaweedFS</text>
+<rect x="200" y="504" width="140" height="100" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="200" y="504" width="140" height="100" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="270" y="530.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubeflow</text>
+<text x="270" y="549.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipelines</text>
+<text x="270" y="568.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">MySQL ·</text>
+<text x="270" y="587.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">SeaweedFS</text>
 </g>
 <g data-box="reg">
-<rect x="32" y="572" width="136" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="572" width="136" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="100.0" y="598.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Hub</text>
-<text x="100.0" y="617.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Model Registry</text>
+<rect x="44" y="628" width="140" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="628" width="140" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="114" y="653.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Hub</text>
+<text x="114" y="672.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Model Registry</text>
 </g>
 <g data-box="trn">
-<rect x="176" y="572" width="136" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="176" y="572" width="136" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="244.0" y="598.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Trainer</text>
-<text x="244.0" y="617.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
+<rect x="200" y="628" width="140" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="200" y="628" width="140" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="270" y="653.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Trainer</text>
+<text x="270" y="672.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">controller</text>
 </g>
 <g data-box="ray">
-<rect x="32" y="652" width="136" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="652" width="136" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="100.0" y="678.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KubeRay</text>
-<text x="100.0" y="697.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
+<rect x="44" y="712" width="140" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="712" width="140" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="114" y="737.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">KubeRay</text>
+<text x="114" y="756.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
 </g>
 <g data-box="gpuop">
-<rect x="176" y="652" width="136" height="60" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="176" y="652" width="136" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="244.0" y="678.0" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">NVIDIA GPU</text>
-<text x="244.0" y="697.0" fill="rgb(95, 107, 118)" font-size="16" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
+<rect x="200" y="712" width="140" height="60" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="200" y="712" width="140" height="60" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="270" y="737.5" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">NVIDIA GPU</text>
+<text x="270" y="756.5" fill="rgb(95, 107, 118)" font-size="14" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">operator</text>
 </g>
 <g data-box="api">
-<rect x="24" y="780" width="296" height="56" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="24" y="780" width="296" height="56" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172.0" y="813.5" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
+<rect x="30" y="852" width="324" height="56" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="30" y="852" width="324" height="56" rx="6" fill="rgb(255, 255, 255)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="885" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Kubernetes API</text>
 </g>
 <g data-box="pipe">
-<rect x="32" y="908" width="88" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="32" y="908" width="88" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 60,914 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 66,920 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 72,926 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="76" y="979" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline</text>
+<rect x="44" y="986" width="90" height="100" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="44" y="986" width="90" height="100" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 75,998 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 80,1003 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 85,1008 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="89" y="1059" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">Pipeline</text>
 </g>
 <g data-box="rayjob">
-<rect x="128" y="908" width="88" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="128" y="908" width="88" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 156,914 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 162,920 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 168,926 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="172" y="970" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RayJob ·</text>
-<text x="172" y="989" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">TrainJob</text>
+<rect x="147" y="986" width="90" height="100" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="147" y="986" width="90" height="100" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 178,998 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 183,1003 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 188,1008 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="192" y="1050" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">RayJob ·</text>
+<text x="192" y="1069" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">TrainJob</text>
 </g>
 <g data-box="vllm">
-<rect x="224" y="908" width="88" height="96" rx="6" fill="rgb(255, 255, 255)"/>
-<rect class="nb" x="224" y="908" width="88" height="96" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 252,914 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 258,920 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<path d="M 264,926 h 20 v 20 h -20 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
-<text x="268" y="970" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">vLLM</text>
-<text x="268" y="989" fill="rgb(59, 59, 59)" font-size="16" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">endpoint</text>
+<rect x="250" y="986" width="90" height="100" rx="6" fill="rgb(255, 255, 255)"/>
+<rect class="nb" x="250" y="986" width="90" height="100" rx="6" fill="rgba(59, 59, 59, 0.06)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 281,998 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 286,1003 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<path d="M 291,1008 h 18 v 18 h -18 Z" fill="rgba(59, 59, 59, 0.09)" stroke="rgb(59, 59, 59)" stroke-width="1"/>
+<text x="295" y="1050" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">vLLM</text>
+<text x="295" y="1069" fill="rgb(59, 59, 59)" font-size="15" font-weight="600" font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" text-anchor="middle">endpoint</text>
 </g>
 </svg>
 </div>
