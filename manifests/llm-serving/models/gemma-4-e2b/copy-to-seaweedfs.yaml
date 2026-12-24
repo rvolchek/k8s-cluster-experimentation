@@ -1,0 +1,117 @@
+# One-time copy of the pinned Gemma revision from Hugging Face into SeaweedFS
+# (s3://models/gemma-4-e2b/<revision>/), so the model server can load it from inside
+# the cluster instead of downloading 8.4 GB from Hugging Face on every start.
+# Runs in the kubeflow namespace: SeaweedFS's admin key (mlpipeline-minio-artifact) lives
+# there, and Kubeflow's NetworkPolicy already lets pods in that namespace reach port 8333.
+# No Istio sidecar: a sidecar keeps running after the copy, so the Job would never finish.
+# Argo CD runs it once. It runs again only if this file changes or the Job is deleted.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: gemma-4-e2b-copy-to-seaweedfs
+  namespace: kubeflow
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 3600
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/inject: "false"
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: copy
+          image: python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              pip install --quiet --no-cache-dir --user huggingface_hub==2.8.0 hf_xet==1.8.2 boto3==1.45.8
+              python - <<'PYTHON'
+              import os
+              from pathlib import Path
+
+              import boto3
+              from botocore.exceptions import ClientError
+              from huggingface_hub import snapshot_download
+
+              REPO = "google/gemma-4-E2B-it-qat-w4a16-ct"
+              REVISION = "971342c08f607aa7779983f6b5289778b5d271a7"  # same as model.yaml
+              BUCKET = "models"
+              PREFIX = f"gemma-4-e2b/{REVISION}"
+
+              # 1. Download the pinned revision from Hugging Face to local disk.
+              local = Path(snapshot_download(repo_id=REPO, revision=REVISION, local_dir="/work/model"))
+
+              # 2. Create the models bucket in SeaweedFS if it does not exist yet.
+              s3 = boto3.client(
+                  "s3",
+                  endpoint_url="http://seaweedfs.kubeflow:8333",
+                  aws_access_key_id=os.environ["SEAWEEDFS_ACCESS_KEY"],
+                  aws_secret_access_key=os.environ["SEAWEEDFS_SECRET_KEY"],
+                  region_name="us-east-1",
+              )
+              try:
+                  s3.head_bucket(Bucket=BUCKET)
+              except ClientError:
+                  s3.create_bucket(Bucket=BUCKET)
+
+              # 3. Upload every model file, skipping Hugging Face's own download bookkeeping.
+              for path in sorted(local.rglob("*")):
+                  relative = path.relative_to(local)
+                  if path.is_file() and ".cache" not in relative.parts:
+                      key = f"{PREFIX}/{relative.as_posix()}"
+                      print(f"Uploading {key} ({path.stat().st_size:,} bytes)", flush=True)
+                      s3.upload_file(str(path), BUCKET, key)
+
+              # 4. List what is now in SeaweedFS, as the proof the copy worked.
+              objects = s3.list_objects_v2(Bucket=BUCKET, Prefix=PREFIX).get("Contents", [])
+              total = sum(o["Size"] for o in objects)
+              print(f"Done. {len(objects)} files, {total:,} bytes in s3://{BUCKET}/{PREFIX}/")
+              PYTHON
+          env:
+            - name: HOME
+              value: /work
+            - name: HF_HOME
+              value: /work/hf
+            # Same as the KServe download step: the fast mode's large buffers run out of memory.
+            - name: HF_XET_HIGH_PERFORMANCE
+              value: "0"
+            - name: HF_HUB_DISABLE_TELEMETRY
+              value: "1"
+            - name: SEAWEEDFS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mlpipeline-minio-artifact
+                  key: accesskey
+            - name: SEAWEEDFS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mlpipeline-minio-artifact
+                  key: secretkey
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: work
+              mountPath: /work
+      volumes:
+        - name: work
+          emptyDir:
+            sizeLimit: 12Gi
