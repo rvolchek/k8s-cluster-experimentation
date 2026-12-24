@@ -19,12 +19,42 @@ spec:
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: common/kubeflow-roles/base
+      # Kubernetes fills in these roles' rules. Upstream's empty lists fight that.
+      kustomize:
+        patches:
+          - target:
+              group: rbac.authorization.k8s.io
+              kind: ClusterRole
+              name: kubeflow-(admin|edit|view)
+            patch: |-
+              - op: remove
+                path: /rules
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: common/istio/kubeflow-istio-resources/base
+      # Kubernetes fills in this role's rules. Upstream's empty list fights that.
+      kustomize:
+        patches:
+          - target:
+              group: rbac.authorization.k8s.io
+              kind: ClusterRole
+              name: kubeflow-istio-admin
+            patch: |-
+              - op: remove
+                path: /rules
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: applications/dashboard/overlays/istio
+      # Kubernetes fills in these roles' rules. Upstream's empty lists fight that.
+      kustomize:
+        patches:
+          - target:
+              group: rbac.authorization.k8s.io
+              kind: ClusterRole
+              name: poddefaults-webhook-kubeflow-poddefaults-(admin|edit)
+            patch: |-
+              - op: remove
+                path: /rules
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: common/user-namespace/base
