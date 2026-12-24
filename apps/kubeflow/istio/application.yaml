@@ -3,7 +3,7 @@
 # Deviation from upstream: istio-ingressgateway is ClusterIP, not LoadBalancer.
 # On k3s a LoadBalancer Service binds ports 80 and 443 on every node address
 # (ServiceLB), which would expose Kubeflow on the LAN. Access goes through
-# Tailscale instead.
+# Tailscale instead: the fourth source adds a Tailscale Ingress in front of it.
 # Deviation 2: istio-cni-node mounts k3s's CNI folders (from Istio's own k3s
 # profile, profile-platform-k3s.yaml) instead of /opt/cni/bin and /etc/cni/net.d.
 apiVersion: argoproj.io/v1alpha1
@@ -55,6 +55,10 @@ spec:
                       - name: cni-net-dir
                         hostPath:
                           path: /var/lib/rancher/k3s/agent/etc/cni/net.d
+    # Tailscale Ingress in front of istio-ingressgateway (manifests/kubeflow/istio).
+    - repoURL: https://github.com/rvolchek/k8s-cluster-experimentation
+      targetRevision: main
+      path: manifests/kubeflow/istio
   destination:
     server: https://kubernetes.default.svc
   # istiod switches its own webhook's failurePolicy from Ignore to Fail once it

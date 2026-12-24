@@ -1,0 +1,20 @@
+# Tailscale Ingress for Kubeflow: https://kubeflow.<tailnet>.ts.net, on the tailnet only.
+# Sends all traffic to the Istio ingress gateway (ClusterIP, port 80), which runs the
+# oauth2-proxy/Dex login and routes to the Kubeflow UIs. The login works on this hostname
+# because upstream oauth2-proxy and Dex use relative URLs (/dex/auth, /oauth2/callback).
+# Same pattern as manifests/headlamp/ingress.yaml. Applied by the kubeflow-istio app.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kubeflow
+  namespace: istio-system
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: istio-ingressgateway
+      port:
+        number: 80
+  tls:
+    - hosts:
+        - kubeflow
