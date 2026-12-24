@@ -16,6 +16,16 @@ spec:
       fsGroup: 2000
       seccompProfile:
         type: RuntimeDefault
+    # KServe merges this into its own download step. Its defaults, a 1Gi limit and
+    # a fast mode with very large buffers, run out of memory on an 8 GB model.
+    initContainers:
+      - name: storage-initializer
+        env:
+          - name: HF_XET_HIGH_PERFORMANCE
+            value: "0"
+        resources:
+          limits:
+            memory: 4Gi
     containers:
       - name: main
         image: vllm/vllm-openai:v0.34.0@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
