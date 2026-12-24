@@ -15,6 +15,16 @@ spec:
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: applications/kserve/kserve
+      # Kubernetes fills in this role's rules. Upstream's empty list fights that.
+      kustomize:
+        patches:
+          - target:
+              group: rbac.authorization.k8s.io
+              kind: ClusterRole
+              name: kubeflow-kserve-admin
+            patch: |-
+              - op: remove
+                path: /rules
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: applications/kserve/kserve-ui
