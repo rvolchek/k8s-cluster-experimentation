@@ -12,6 +12,20 @@ apps/ holds the list of apps to install, which Argo watches, and manifests/ hold
 - Reach the cluster remotely from a web browser.
 - Run small (distributed) training and serving workloads.
 
+## Architecture
+
+### High-level design
+
+[![High-level design: a MacBook connects to a desktop PC that runs training and serving on an RTX 5070 Ti](docs/arch-1-high-level.gif)](https://rvolchek.github.io/k8s-cluster-experimentation/architecture.html)
+
+### K3s cluster
+
+[![K3s cluster architecture: MacBook, Tailscale, GitOps repo, Argo CD, apps, Kubernetes API and workloads](docs/arch-2-architecture.gif)](https://rvolchek.github.io/k8s-cluster-experimentation/architecture.html)
+
+### Cluster detail
+
+[![Cluster detail: training and serving a small model through Kubeflow, KServe and vLLM](docs/arch-3-cluster-detail.gif)](https://rvolchek.github.io/k8s-cluster-experimentation/architecture.html)
+
 ## Components
 
 | Component | Role |
