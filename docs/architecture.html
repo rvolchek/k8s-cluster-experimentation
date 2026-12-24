@@ -143,6 +143,16 @@ ol.wf .done ul { margin-top: 4px; }
 .wt-detail.motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) [data-zone] { transition: stroke var(--motion-fast); }
 .motion-ready[data-step-current="4"] .walk li[data-n="4"] { opacity: 1; color: var(--ink); border-left-color: var(--accent); }
 .motion-ready[data-step-current="5"] .walk li[data-n="5"] { opacity: 1; color: var(--ink); border-left-color: var(--accent); }
+/* Phones: one step at a time, with the buttons between it and the figure. Every step shares one grid cell,
+   so the cell stays as tall as the longest step and the buttons do not move between taps. */
+@media screen and (max-width: 847px) {
+  .motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) { display: flex; flex-direction: column; }
+  .motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) [data-motion-controls] { order: 1; margin-bottom: 16px; }
+  .motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) .diagram-container { order: 2; }
+  .motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) .walk { display: grid; margin: 0 0 12px; }
+  .motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) .walk li { grid-area: 1 / 1; align-self: start; }
+  .motion-ready:not([data-motion-state="reduced"]):not([data-motion-state="static"]) .walk li:not(.is-current) { visibility: hidden; }
+}
 html[data-motion="static"] [data-motion-controls] { display: none !important; }
 html[data-motion="static"] [data-motion-item] { opacity: 1 !important; transform: none !important; transition: none !important; }
 html[data-motion="step"] [data-motion-controls] { display: none !important; }
