@@ -14,6 +14,16 @@ spec:
     repoURL: https://github.com/kubeflow/community-distribution
     targetRevision: 26.10.0
     path: applications/pipeline/overlays
+    # Kubernetes fills in these roles' rules. Upstream's empty lists fight that.
+    kustomize:
+      patches:
+        - target:
+            group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: kubeflow-pipelines-(edit|view)
+          patch: |-
+            - op: remove
+              path: /rules
   destination:
     server: https://kubernetes.default.svc
   syncPolicy:

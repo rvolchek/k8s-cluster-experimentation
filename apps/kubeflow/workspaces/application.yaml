@@ -17,6 +17,16 @@ spec:
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: applications/workspaces/overlays/istio
+      # Kubernetes fills in these roles' rules. Upstream's empty lists fight that.
+      kustomize:
+        patches:
+          - target:
+              group: rbac.authorization.k8s.io
+              kind: ClusterRole
+              name: kubeflow-workspaces-(admin|edit|view)
+            patch: |-
+              - op: remove
+                path: /rules
     - repoURL: https://github.com/kubeflow/community-distribution
       targetRevision: 26.10.0
       path: applications/workspaces/upstream/controller/samples
