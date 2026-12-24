@@ -3,6 +3,7 @@
 # 26.10.0 deletes the upstream copy. Trimmed from KServe v0.21.0.
 # vLLM v0.34.0 is built on CUDA 13.0; the host driver supports up to 13.2.
 # User 2000 in group 0 is the non-root "vllm" user built into the image.
+# It is set on the vLLM container only: the download step has its own user.
 apiVersion: serving.kserve.io/v1alpha2
 kind: LLMInferenceServiceConfig
 metadata:
@@ -12,8 +13,6 @@ spec:
   template:
     securityContext:
       runAsNonRoot: true
-      runAsUser: 2000
-      runAsGroup: 0
       fsGroup: 2000
       seccompProfile:
         type: RuntimeDefault
@@ -36,6 +35,8 @@ spec:
           - containerPort: 8000
             protocol: TCP
         securityContext:
+          runAsUser: 2000
+          runAsGroup: 0
           allowPrivilegeEscalation: false
           capabilities:
             drop:
